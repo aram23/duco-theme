@@ -4,7 +4,7 @@
  *
  * The contact pattern contains the shortcode [duco_enquiry_form]. When
  * Contact Form 7 is active, the theme creates one form called
- * "Get in touch" (once) with the prototype's fields and renders it here.
+ * "Get in touch" (once) with the design's fields and renders it here.
  * Duco can then edit fields, recipient and messages under Contact → Contact Forms.
  *
  * To use a different CF7 form, replace the shortcode in the pattern with
@@ -20,11 +20,48 @@ if ( ! defined( 'ABSPATH' ) ) {
 const DUCO_FORM_OPTION = 'duco_enquiry_form_id';
 
 /**
- * Field markup for the CF7 form. Mirrors the prototype's form 1:1.
+ * Field markup for the CF7 form: name, email, message, as in the design.
  *
  * @return string
  */
 function duco_enquiry_form_template() {
+	return <<<'CF7'
+<div class="duco-form">
+<div class="duco-field">
+<label for="f-name">Name</label>
+[text* your-name id:f-name autocomplete:name placeholder "Your name"]
+</div>
+<div class="duco-field">
+<label for="f-email">Email</label>
+[email* your-email id:f-email autocomplete:email placeholder "you@example.com"]
+</div>
+<div class="duco-field duco-field--full">
+<label for="f-msg">Message</label>
+[textarea* your-message id:f-msg minlength:10 placeholder "Tell me what you’re planning…"]
+</div>
+<div class="duco-form__foot">
+<span class="duco-submit-wrap">[submit class:duco-submit "Send message"]</span>
+</div>
+</div>
+CF7;
+}
+
+/**
+ * Mail body that goes with the current form template.
+ *
+ * @return string
+ */
+function duco_enquiry_mail_body() {
+	return "From: [your-name] <[your-email]>\n\n[your-message]\n\n-- \nSent from the get in touch form on [_site_title] ([_site_url])";
+}
+
+/**
+ * Field markup of the first release (date, place, flexible-date checkbox).
+ * Kept only to recognise untouched forms so they can be upgraded.
+ *
+ * @return string
+ */
+function duco_enquiry_form_template_v1() {
 	return <<<'CF7'
 <div class="duco-form">
 <div class="duco-field">
@@ -59,6 +96,32 @@ CF7;
 }
 
 /**
+ * Bring a form the theme created with the first release up to the current
+ * fields, but only if nobody has edited it since. Edited forms are left alone.
+ *
+ * @param int $id CF7 form ID.
+ */
+function duco_upgrade_enquiry_form( $id ) {
+	$form = wpcf7_contact_form( $id );
+	if ( ! $form ) {
+		return;
+	}
+	$props = $form->get_properties();
+	$norm = function ( $text ) {
+		return trim( str_replace( "\r\n", "\n", (string) $text ) );
+	};
+	if ( $norm( $props['form'] ) !== $norm( duco_enquiry_form_template_v1() ) ) {
+		return;
+	}
+	$props['form'] = duco_enquiry_form_template();
+	if ( isset( $props['mail']['body'] ) && false !== strpos( $props['mail']['body'], '[wedding-date]' ) ) {
+		$props['mail']['body'] = duco_enquiry_mail_body();
+	}
+	$form->set_properties( $props );
+	$form->save();
+}
+
+/**
  * Return the ID of the theme's CF7 form, creating it if needed.
  *
  * @param bool $create Create the form when it does not exist.
@@ -88,7 +151,7 @@ function duco_enquiry_form_id( $create = false ) {
 		array(
 			'subject'            => 'Wedding enquiry from [your-name]',
 			'recipient'          => '[_site_admin_email]',
-			'body'               => "From: [your-name] <[your-email]>\nWedding date: [wedding-date]\nDate flexible: [date-flexible]\nWhere: [wedding-place]\n\n[your-message]\n\n-- \nSent from the get in touch form on [_site_title] ([_site_url])",
+			'body'               => duco_enquiry_mail_body(),
 			'additional_headers' => 'Reply-To: [your-email]',
 		)
 	);
@@ -117,7 +180,11 @@ add_action(
 	'admin_init',
 	function () {
 		if ( current_user_can( 'manage_options' ) ) {
-			duco_enquiry_form_id( true );
+			$id = duco_enquiry_form_id( true );
+			if ( $id && get_option( DUCO_FORM_OPTION . '_rev' ) !== '2' ) {
+				duco_upgrade_enquiry_form( $id );
+				update_option( DUCO_FORM_OPTION . '_rev', '2', false );
+			}
 		}
 	}
 );
@@ -131,7 +198,7 @@ add_filter(
 	}
 );
 
-// The prototype's layout needs CF7's markup without auto-inserted <p> and <br>.
+// The form layout needs CF7's markup without auto-inserted <p> and <br>.
 add_filter( 'wpcf7_autop_or_not', '__return_false' );
 
 add_shortcode(

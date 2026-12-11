@@ -1,19 +1,9 @@
 /**
- * Duco front end: header state, current-section nav, Plates lightbox.
+ * Duco front end: current-section nav, Plates lightbox.
  * No dependencies. Everything degrades to a plain page without JS.
  */
 ( () => {
 	const reduceMotion = () => matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
-
-	/* Header goes solid once past the hero. */
-	const header = document.querySelector( '.duco-header' );
-	const hero = document.querySelector( '.duco-hero' );
-	if ( header && hero && 'IntersectionObserver' in window ) {
-		new IntersectionObserver(
-			( [ en ] ) => header.classList.toggle( 'is-solid', ! en.isIntersecting ),
-			{ rootMargin: '-64px 0px 0px 0px' }
-		).observe( hero );
-	}
 
 	/* Mark the current section in the nav (one-page links only). */
 	const links = [ ...document.querySelectorAll( '.duco-nav a[href*="#"]' ) ].filter(
@@ -41,12 +31,12 @@
 		const data = plates.map( ( fig ) => {
 			const img = fig.querySelector( 'img' );
 			const cap = fig.querySelector( '.duco-plate__caption' );
-			const frame = fig.querySelector( '.duco-frame' );
+			const moment = fig.querySelector( '.duco-plate__moment' );
 			return {
 				fig,
 				img,
 				cap: cap ? cap.textContent.trim() : '',
-				frame: frame ? frame.textContent.trim() : '',
+				moment: moment ? moment.textContent.trim() : '',
 			};
 		} );
 
@@ -57,6 +47,7 @@
 			<div class="duco-lb__inner">
 				<div class="duco-lb__top">
 					<span class="duco-frame" data-count></span>
+					<span class="duco-plate__moment" data-moment></span>
 					<button class="duco-icon-btn" type="button" data-close>Close</button>
 				</div>
 				<div class="duco-lb__strip" tabindex="0"></div>
@@ -71,6 +62,8 @@
 		const strip = lb.querySelector( '.duco-lb__strip' );
 		const capEl = lb.querySelector( '[data-cap]' );
 		const countEl = lb.querySelector( '[data-count]' );
+		const momentEl = lb.querySelector( '[data-moment]' );
+		const pad = ( n ) => String( n ).padStart( 2, '0' );
 
 		data.forEach( ( d ) => {
 			const f = document.createElement( 'figure' );
@@ -93,7 +86,8 @@
 		const label = ( i ) => {
 			cur = i;
 			capEl.textContent = data[ i ].cap;
-			countEl.textContent = `${ data[ i ].frame }  ·  ${ i + 1 } of ${ data.length }`;
+			countEl.textContent = `${ pad( i + 1 ) } / ${ pad( data.length ) }`;
+			momentEl.textContent = data[ i ].moment;
 		};
 		const go = ( i, smooth = true ) => {
 			i = ( i + data.length ) % data.length;
@@ -119,7 +113,7 @@
 			const btn = document.createElement( 'button' );
 			btn.type = 'button';
 			btn.className = 'duco-plate__open';
-			btn.setAttribute( 'aria-label', 'View larger: ' + ( d.cap || d.img.alt || d.frame ) );
+			btn.setAttribute( 'aria-label', 'View larger: ' + ( d.cap || d.img.alt || `photo ${ i + 1 }` ) );
 			const target = d.img.closest( 'a' ) || d.img;
 			target.replaceWith( btn );
 			btn.appendChild( d.img );
