@@ -1,0 +1,15 @@
+/*
+Theme Name: Duco
+Theme URI: https://github.com/aram23/duco-theme
+Description: Black and white block theme for Duco, wedding photographer. Built like a printed photo book: a full-bleed hero with the name set huge, an offset two-column gallery that opens full screen, a short note on how he works and a get-in-touch form (Contact Form 7). No pricing, no booking.
+Version: 0.1.0
+Requires at least: 6.6
+Tested up to: 6.9
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: duco
+Tags: block-theme, full-site-editing, one-column, photography, black-and-white
+*/
+
+/* Component styles live in assets/css/duco.css. Design tokens live in theme.json. */

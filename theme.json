@@ -1,0 +1,365 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "720px",
+			"wideSize": "1240px"
+		},
+		"color": {
+			"custom": false,
+			"customGradient": false,
+			"customDuotone": false,
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{
+					"slug": "black",
+					"name": "Black",
+					"color": "#0a0a0a"
+				},
+				{
+					"slug": "white",
+					"name": "White",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "grey",
+					"name": "Grey",
+					"color": "#8c8c8c"
+				}
+			],
+			"gradients": [],
+			"duotone": [
+				{
+					"slug": "monochrome",
+					"name": "Monochrome",
+					"colors": [
+						"#0a0a0a",
+						"#ffffff"
+					]
+				}
+			]
+		},
+		"custom": {
+			"tone": {
+				"ink-soft": "#3a3a3a",
+				"rule": "#dcdcdc",
+				"line-dark": "#2a2a2a",
+				"field-line": "#6a6a6a",
+				"placeholder": "#7a7a7a",
+				"on-dark": "#cfcfcf",
+				"on-dark-quiet": "#bdbdbd"
+			},
+			"header-height": "64px",
+			"stretch": {
+				"display": "68%",
+				"hero": "62%",
+				"label": "85%",
+				"frame": "80%"
+			}
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"units": [
+				"px",
+				"em",
+				"rem",
+				"%",
+				"vw",
+				"vh"
+			],
+			"spacingSizes": [
+				{
+					"slug": "10",
+					"name": "Hairline",
+					"size": "6px"
+				},
+				{
+					"slug": "20",
+					"name": "Tight",
+					"size": "14px"
+				},
+				{
+					"slug": "30",
+					"name": "Small",
+					"size": "22px"
+				},
+				{
+					"slug": "40",
+					"name": "Gutter",
+					"size": "max(5vw, 16px)"
+				},
+				{
+					"slug": "50",
+					"name": "Split",
+					"size": "clamp(32px, 6vw, 96px)"
+				},
+				{
+					"slug": "60",
+					"name": "Band",
+					"size": "clamp(56px, 8vw, 120px)"
+				}
+			]
+		},
+		"typography": {
+			"fluid": false,
+			"customFontSize": false,
+			"defaultFontSizes": false,
+			"dropCap": false,
+			"fontFamilies": [
+				{
+					"slug": "display",
+					"name": "Archivo (display)",
+					"fontFamily": "Archivo, 'Arial Narrow', Impact, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Archivo",
+							"fontStyle": "normal",
+							"fontWeight": "400 900",
+							"fontStretch": "62% 125%",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/archivo-latin.woff2"
+							],
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+						},
+						{
+							"fontFamily": "Archivo",
+							"fontStyle": "normal",
+							"fontWeight": "400 900",
+							"fontStretch": "62% 125%",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/archivo-latin-ext.woff2"
+							],
+							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+						}
+					]
+				},
+				{
+					"slug": "text",
+					"name": "Newsreader (text)",
+					"fontFamily": "Newsreader, Georgia, serif",
+					"fontFace": [
+						{
+							"fontFamily": "Newsreader",
+							"fontStyle": "normal",
+							"fontWeight": "400 500",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/newsreader-latin.woff2"
+							],
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+						},
+						{
+							"fontFamily": "Newsreader",
+							"fontStyle": "normal",
+							"fontWeight": "400 500",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/newsreader-latin-ext.woff2"
+							],
+							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+						},
+						{
+							"fontFamily": "Newsreader",
+							"fontStyle": "italic",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/newsreader-italic-latin.woff2"
+							],
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+						},
+						{
+							"fontFamily": "Newsreader",
+							"fontStyle": "italic",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/newsreader-italic-latin-ext.woff2"
+							],
+							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "frame",
+					"name": "Frame number",
+					"size": "13px"
+				},
+				{
+					"slug": "small",
+					"name": "Caption",
+					"size": "15px"
+				},
+				{
+					"slug": "base",
+					"name": "Body",
+					"size": "17px"
+				},
+				{
+					"slug": "medium",
+					"name": "Note",
+					"size": "clamp(18px, 1.5vw, 20px)"
+				},
+				{
+					"slug": "lede",
+					"name": "Lede",
+					"size": "clamp(22px, 2.2vw, 28px)"
+				},
+				{
+					"slug": "x-large",
+					"name": "Section heading",
+					"size": "clamp(40px, 6vw, 76px)"
+				},
+				{
+					"slug": "colossal",
+					"name": "Name",
+					"size": "clamp(96px, 27vw, 420px)"
+				}
+			]
+		},
+		"blocks": {
+			"core/image": {
+				"lightbox": {
+					"allowEditing": false
+				}
+			}
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|white",
+			"text": "var:preset|color|black"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|text",
+			"fontSize": "var:preset|font-size|base",
+			"lineHeight": "1.6"
+		},
+		"spacing": {
+			"blockGap": "1.1em",
+			"padding": {
+				"left": "var:preset|spacing|40",
+				"right": "var:preset|spacing|40"
+			}
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|display",
+					"fontWeight": "800",
+					"lineHeight": "0.95",
+					"letterSpacing": "-0.01em"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var:preset|font-size|x-large"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var:preset|font-size|x-large"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "clamp(32px, 4vw, 48px)",
+					"lineHeight": "1"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "currentColor"
+				},
+				"typography": {
+					"textDecoration": "underline"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "transparent",
+					"text": "currentColor"
+				},
+				"border": {
+					"width": "1px",
+					"style": "solid",
+					"color": "currentColor",
+					"radius": "0"
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|display",
+					"fontWeight": "600",
+					"fontSize": "17px",
+					"lineHeight": "1.2"
+				},
+				"spacing": {
+					"padding": {
+						"top": "13px",
+						"bottom": "13px",
+						"left": "22px",
+						"right": "22px"
+					}
+				}
+			},
+			"caption": {
+				"color": {
+					"text": "var:custom|tone|ink-soft"
+				},
+				"typography": {
+					"fontSize": "var:preset|font-size|small"
+				}
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|display",
+					"fontWeight": "800",
+					"fontSize": "24px",
+					"lineHeight": "1",
+					"letterSpacing": "0.01em"
+				},
+				"elements": {
+					"link": {
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				}
+			},
+			"core/navigation": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|display",
+					"fontWeight": "500",
+					"fontSize": "16px"
+				}
+			},
+			"core/separator": {
+				"color": {
+					"text": "var:custom|tone|rule"
+				}
+			}
+		}
+	},
+	"templateParts": [
+		{
+			"name": "header",
+			"title": "Header",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Footer",
+			"area": "footer"
+		}
+	]
+}
