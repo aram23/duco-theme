@@ -2,22 +2,25 @@
  * Duco: component styles.
  *
  * Tokens come from theme.json:
- *   --wp--preset--color--{black|white|grey}
- *   --wp--preset--font-family--{display|text}
- *   --wp--preset--spacing--{10..60}   (40 = gutter, 50 = split gap, 60 = band)
- *   --wp--custom--tone--*             (tints used only for text and hairlines)
- *   --wp--custom--stretch--*          (Archivo width axis)
+ *   --wp--preset--color--{black|white|paper|stone|grey}
+ *   --wp--preset--font-family--{display|text|mono}
+ *   --wp--preset--spacing--{10..70}   (40 = gutter, 60/70 = band top/bottom)
+ *   --wp--custom--tone--*             (text tints and hairlines)
  *
- * Everything here mirrors the approved prototype. Section order follows the page.
+ * Mirrors the Figma file "Duco — Wedding photography" (desktop 1440, mobile 390).
+ * Fluid values interpolate linearly between those two frames.
  */
 
 :root {
 	--duco-black: var(--wp--preset--color--black);
 	--duco-white: var(--wp--preset--color--white);
-	--duco-grey: var(--wp--preset--color--grey);
+	--duco-ink: var(--wp--custom--tone--ink);
+	--duco-mono: var(--wp--preset--font-family--mono);
 	--duco-disp: var(--wp--preset--font-family--display);
-	--duco-header-h: var(--wp--custom--header-height, 64px);
+	--duco-header-h: var(--wp--custom--header-height, 81px);
 	--duco-admin-bar: var(--wp-admin--admin-bar--height, 0px);
+	/* ↗ drawn as a mask: the web font subsets don't include U+2197. */
+	--duco-arrow-ne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 12 12 4M5.5 4H12v6.5' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E");
 }
 
 /* ---------- Base ---------- */
@@ -43,209 +46,303 @@ body {
 	outline-offset: 3px;
 }
 
-h1, h2, h3, h4, h5, h6,
-.wp-block-heading {
-	font-stretch: var(--wp--custom--stretch--display);
-	text-wrap: balance;
-}
-
 :where(.wp-site-blocks) h2 {
 	margin-top: 0;
 }
 
-.wp-element-button,
-.wp-block-button__link {
-	font-stretch: var(--wp--custom--stretch--label);
-	min-height: 48px;
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-	cursor: pointer;
-	transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-}
-
-/* Outline button: invert on hover, whatever the band colour. */
-.wp-element-button:hover,
-.wp-block-button__link:hover {
-	background-color: var(--duco-white);
-	color: var(--duco-black);
-}
-
-:where(.has-white-background-color, .duco-band:not(.duco-contact)) .wp-block-button__link:hover {
-	background-color: var(--duco-black);
-	color: var(--duco-white);
-}
-
-/* "Filled" button style (white on black bands). */
-.is-style-duco-fill .wp-block-button__link,
-.duco-submit {
-	background-color: var(--duco-white);
-	color: var(--duco-black);
-	border-color: var(--duco-white);
-}
-
-.is-style-duco-fill .wp-block-button__link:hover,
-.duco-submit:hover {
-	background-color: transparent;
-	color: var(--duco-white);
-}
-
-.duco-frame,
-.duco-frame-label {
-	font-family: var(--duco-disp);
-	font-stretch: var(--wp--custom--stretch--frame);
+.duco-label {
+	font-family: var(--duco-mono);
 	font-weight: 500;
-	font-size: var(--wp--preset--font-size--frame);
-	color: var(--duco-grey);
-	font-variant-numeric: tabular-nums;
+	font-size: var(--wp--preset--font-size--label);
+	line-height: 1.2;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	margin: 0;
+}
+
+.duco-label--soft {
+	color: var(--wp--custom--tone--muted);
+}
+
+.duco-about .duco-label--soft {
+	color: var(--wp--custom--tone--muted-deep);
+}
+
+:where(.duco-contact, .duco-footer) .duco-label--soft {
+	color: var(--wp--custom--tone--on-dark);
 }
 
 .duco-soft {
-	color: var(--wp--custom--tone--ink-soft);
+	color: var(--wp--custom--tone--muted);
 }
 
 .duco-on-dark {
 	color: var(--wp--custom--tone--on-dark);
 }
 
-.duco-placeholder-note {
-	font-size: var(--wp--preset--font-size--frame);
-	color: var(--duco-grey);
-	margin-top: 28px;
+/* Index line at the top of every band: section number left, descriptor right. */
+.duco-index {
+	gap: 16px;
+	align-items: flex-start;
+}
+
+.duco-index > p {
+	margin: 0;
+	white-space: pre;
+}
+
+/* Hairline divider; colour follows the band. */
+.wp-block-separator.duco-rule {
+	--duco-rule: var(--wp--custom--tone--rule);
+	border: 0;
+	height: 1px;
+	margin: 0;
+	opacity: 1;
+	width: 100%;
+	max-width: none;
+	background-color: var(--duco-rule);
+}
+
+.duco-about .wp-block-separator.duco-rule {
+	--duco-rule: var(--wp--custom--tone--rule-stone);
+}
+
+.duco-contact .wp-block-separator.duco-rule,
+.duco-footer .wp-block-separator.duco-rule {
+	--duco-rule: var(--wp--custom--tone--rule-dark);
+}
+
+/* Bands: one rhythm per section instead of the global block gap. */
+.duco-band > * {
+	margin-block: 0;
+}
+
+.duco-band > * + * {
+	margin-block-start: var(--duco-gap, 32px) !important;
+}
+
+/* Outline cue ("Explore the work ↓"). */
+.wp-element-button,
+.wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.9em;
+	min-height: 44px;
+	box-sizing: border-box;
+	cursor: pointer;
+	transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.wp-element-button:hover,
+.wp-block-button__link:hover {
+	background-color: var(--duco-white);
+	border-color: var(--duco-white);
+	color: var(--duco-black);
+}
+
+.duco-cue--down .wp-block-button__link::after {
+	content: "↓" / "";
+	font-family: var(--duco-mono);
+}
+
+/* ↗ after a link or button. */
+.duco-nav__cta .wp-block-navigation-item__content::after,
+.duco-submit-wrap::after {
+	content: "";
+	display: inline-block;
+	width: 1.15em;
+	height: 1.15em;
+	background-color: currentColor;
+	-webkit-mask: var(--duco-arrow-ne) center / contain no-repeat;
+	mask: var(--duco-arrow-ne) center / contain no-repeat;
+	vertical-align: -0.2em;
 }
 
 /* ---------- Header ---------- */
 
 .duco-site-header {
-	position: fixed;
-	inset: var(--duco-admin-bar) 0 auto;
+	position: sticky;
+	top: var(--duco-admin-bar);
 	z-index: 20;
 }
 
 .duco-header {
-	color: var(--duco-black);
-	background-color: var(--duco-white);
-	border-bottom: 1px solid var(--wp--custom--tone--rule);
+	min-height: var(--duco-header-h);
+	box-sizing: border-box;
 	align-items: center;
-	transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
-/* Over a hero: transparent until the hero scrolls away (duco.js adds .is-solid). */
-body:has(.duco-hero) .duco-header:not(.is-solid) {
-	color: var(--duco-white);
-	background-color: transparent;
-	border-bottom-color: transparent;
+.duco-header > * {
+	margin: 0;
+}
+
+.duco-header__discipline {
+	color: var(--wp--custom--tone--on-dark-soft);
 }
 
 .duco-logo,
 .duco-logo a {
-	font-stretch: var(--wp--custom--stretch--display);
 	color: inherit;
 	text-decoration: none;
+	white-space: nowrap;
+}
+
+/* "DUCO." — the full stop is part of the wordmark, not the site title. */
+.duco-logo a::after,
+.duco-logo:not(:has(a))::after {
+	content: ".";
 }
 
 .duco-nav,
 .duco-nav .wp-block-navigation__container {
-	gap: 4px 22px;
+	gap: 4px clamp(18px, 13.4px + 1.14vw, 30px);
 	color: inherit;
 }
 
 .duco-nav .wp-block-navigation-item__content {
-	font-stretch: var(--wp--custom--stretch--label);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	padding: 12px 0;
+	white-space: nowrap;
 	text-decoration: none;
-	display: inline-block;
-	padding: 10px 0;
-	border-bottom: 1px solid transparent;
+	background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1px no-repeat;
+	transition: background-size 0.2s;
 }
 
 .duco-nav .wp-block-navigation-item__content:hover,
 .duco-nav .wp-block-navigation-item__content[aria-current] {
-	border-bottom-color: currentColor;
+	background-size: 100% 1px;
 }
 
-/* Inner pages have no hero: push content below the fixed header. */
+.duco-nav__cta .wp-block-navigation-item__content::after {
+	width: 1.2em;
+	height: 1.2em;
+}
+
+/* Inner pages: room under the header. */
 .duco-main--inner {
-	padding-top: calc(var(--duco-header-h) + var(--wp--preset--spacing--60));
+	padding-top: var(--wp--preset--spacing--60);
 }
 
 /* ---------- Hero ---------- */
 
 .duco-hero.wp-block-cover {
-	min-height: min(100svh, 980px) !important;
+	min-height: min(max(480px, calc(100svh - var(--duco-header-h) - var(--duco-admin-bar))), clamp(618px, 569.7px + 12.38vw, 748px));
 	background-color: var(--duco-black);
-	align-items: flex-end;
+	align-items: stretch;
 	overflow: hidden;
-}
-
-.duco-hero .wp-block-cover__image-background {
-	opacity: 0.92;
 }
 
 .duco-hero.wp-block-cover .wp-block-cover__inner-container {
 	width: 100% !important; /* core sets width:auto for bottom-left content */
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 40px;
 }
 
-.duco-hero .duco-hero__name {
-	font-stretch: var(--wp--custom--stretch--hero);
+.duco-hero .wp-block-cover__inner-container > * {
+	margin: 0;
+}
+
+.duco-hero .duco-label {
+	font-size: clamp(9px, 8.26px + 0.19vw, 11px);
+	line-height: 1.1;
+}
+
+.duco-hero__message {
+	gap: 22px 40px;
+	align-items: flex-end;
+}
+
+.duco-hero__intro {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(14px, 10.3px + 0.95vw, 24px);
+}
+
+.duco-hero__intro > * {
+	margin: 0 !important;
+}
+
+.duco-hero__title {
 	line-height: 0.8;
-	letter-spacing: -0.02em;
-	margin: 0 0 0 -0.03em;
-}
-
-.duco-hero__row {
-	margin-top: clamp(14px, 2vw, 24px) !important;
-	padding-top: 14px;
-	border-top: 1px solid rgba(255, 255, 255, 0.35);
+	letter-spacing: -0.018em;
+	white-space: nowrap;
 }
 
 .duco-hero__line {
+	font-size: var(--wp--preset--font-size--base);
+	line-height: 1.35;
+}
+
+.duco-hero__cue {
 	margin: 0;
-	font-size: clamp(17px, 1.6vw, 20px);
-	max-width: 34em;
 }
 
 /* ---------- Work: Plates gallery ---------- */
+
+.duco-work {
+	--duco-gap: clamp(24px, 20.3px + 0.95vw, 34px);
+}
+
+.duco-work__head {
+	gap: 14px 40px;
+	align-items: flex-end;
+}
 
 .duco-work__head > * {
 	margin: 0;
 }
 
-.duco-work__head p {
-	max-width: 30em;
+.duco-work__head h2 {
+	white-space: nowrap;
+}
+
+.duco-work__note {
+	max-width: 375px;
 }
 
 .duco-plates {
 	display: grid;
-	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-	gap: clamp(16px, 2.4vw, 32px);
-	align-items: start;
+	gap: clamp(24px, 17.1px + 1.71vw, 42px);
 }
 
-.duco-plates__col {
+.duco-plates__row {
+	container-type: inline-size;
 	display: grid;
-	gap: clamp(40px, 6vw, 88px);
+	gap: 24px;
+	align-items: start;
+	--duco-row-h: calc(100cqw * 445 / 1312);
 }
 
-.duco-plates__col--r {
-	padding-top: clamp(40px, 8vw, 128px);
+.duco-plates__row--short {
+	--duco-row-h: calc(100cqw * 382 / 1312);
+}
+
+.duco-plates__row--wide-first {
+	grid-template-columns: minmax(0, 800fr) minmax(0, 488fr);
+}
+
+.duco-plates__row--narrow-first {
+	grid-template-columns: minmax(0, 488fr) minmax(0, 800fr);
 }
 
 .duco-plates .duco-plate {
+	display: flex;
+	flex-direction: column;
+	gap: 13px;
 	margin: 0;
 	width: 100%;
-	display: block;
-}
-
-.duco-plates .duco-plate--inset {
-	width: 78%;
-	margin-left: auto;
 }
 
 .duco-plate img {
-	width: 100%;
-	height: auto;
 	display: block;
-	background: #ddd;
+	width: 100%;
+	height: var(--duco-row-h) !important;
+	object-fit: cover;
+	background: #d6d6d1;
 	transition: filter 0.35s;
 }
 
@@ -254,11 +351,10 @@ body:has(.duco-hero) .duco-header:not(.is-solid) {
 	display: block;
 	width: 100%;
 	cursor: zoom-in;
-	position: relative;
 }
 
 .duco-plate__open:focus-visible {
-	outline: 2px solid var(--duco-black);
+	outline: 2px solid var(--duco-ink);
 	outline-offset: 4px;
 }
 
@@ -266,26 +362,54 @@ body:has(.duco-hero) .duco-header:not(.is-solid) {
 	filter: contrast(1.12);
 }
 
-.duco-plates .duco-plate figcaption {
+.duco-plates .duco-plate__meta {
 	display: flex;
+	align-items: center;
 	justify-content: space-between;
 	gap: 16px;
 	margin: 0;
-	padding-top: 10px;
-	font-size: var(--wp--preset--font-size--small);
-	color: var(--wp--custom--tone--ink-soft);
 	text-align: left;
+	color: var(--wp--custom--tone--muted);
 }
 
-.duco-plates .duco-frame {
-	flex: none;
+.duco-plate__title {
+	display: flex;
+	align-items: center;
+	gap: 13px;
+}
+
+.duco-frame,
+.duco-plate__moment {
+	font-family: var(--duco-mono);
+	font-weight: 500;
+	line-height: 1.1;
+	text-transform: uppercase;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.duco-frame {
+	font-size: 11px;
+	letter-spacing: 0.03em;
+}
+
+.duco-plate__moment {
+	font-size: 10px;
+	letter-spacing: 0.05em;
+}
+
+.duco-plate__caption {
+	font-size: 18px;
+	line-height: 1.23;
+	letter-spacing: -0.02em;
+	color: var(--duco-ink);
 }
 
 /* Editor: the Plates gallery shows as a simple two-column grid while editing. */
 .editor-styles-wrapper .wp-block-gallery.is-style-duco-plates {
 	display: grid;
-	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-	gap: clamp(16px, 2.4vw, 32px);
+	grid-template-columns: minmax(0, 800fr) minmax(0, 488fr);
+	gap: 24px;
 	align-items: start;
 }
 
@@ -296,81 +420,100 @@ body:has(.duco-hero) .duco-header:not(.is-solid) {
 /* ---------- About ---------- */
 
 .duco-about {
-	border-top: 1px solid var(--wp--custom--tone--rule);
+	--duco-gap: clamp(23px, 19.3px + 0.95vw, 33px);
 }
 
-.duco-sticky {
-	position: sticky;
-	top: calc(96px + var(--duco-admin-bar));
-}
-
-.duco-about__body > p {
-	max-width: 36em;
-	margin: 0 0 1.1em;
-}
-
-.duco-about__body > .has-lede-font-size {
-	line-height: 1.35;
-}
-
-.duco-facts {
-	gap: 0 32px !important;
-	margin-top: 36px !important;
-	border-top: 1px solid var(--duco-black);
-}
-
-.duco-fact {
-	padding: 14px 0;
-	border-bottom: 1px solid var(--wp--custom--tone--rule);
-}
-
-.duco-fact > p {
+.duco-profile.wp-block-columns {
+	justify-content: space-between;
+	gap: 26px 32px;
 	margin: 0;
 }
 
-.duco-fact__term {
-	font-family: var(--duco-disp);
-	font-stretch: var(--wp--custom--stretch--frame);
-	font-weight: 600;
-	font-size: var(--wp--preset--font-size--small);
+.duco-profile__photo .wp-block-image {
+	margin: 0;
 }
 
-.duco-fact__desc {
-	margin-top: 2px !important;
-	color: var(--wp--custom--tone--ink-soft);
-	font-size: 16px;
+.duco-profile__photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 7 / 5;
+	object-fit: cover;
+	background: #d6d6d1;
+}
+
+.duco-profile__intro > * {
+	margin: 0;
+}
+
+.duco-profile__intro > * + * {
+	margin-top: clamp(15px, 12.8px + 0.57vw, 21px);
+}
+
+.duco-about__title {
+	font-size: clamp(58px, 40.17px + 4.571vw, 106px);
+	line-height: 0.87;
+	letter-spacing: -0.014em;
+}
+
+.duco-profile__intro .duco-soft {
+	color: var(--wp--custom--tone--muted-deep);
+	line-height: 1.51;
+	letter-spacing: -0.006em;
 }
 
 /* ---------- Contact ---------- */
 
 .duco-contact {
+	--duco-gap: clamp(25px, 16.5px + 2.19vw, 48px);
 	color-scheme: dark;
 }
 
-.duco-contact__intro > p {
-	max-width: 26em;
-	margin-top: 20px;
+.duco-contact__cols.wp-block-columns {
+	justify-content: space-between;
+	gap: 29px 48px;
+	margin: 0;
 }
 
-.duco-contact__intro .duco-contact__alt {
-	margin-top: 28px;
-	font-size: 16px;
+.duco-contact__intro {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(12px, 6.7px + 1.33vw, 26px);
 }
 
-.duco-contact__intro a {
-	color: var(--duco-white);
+.duco-contact__intro > * {
+	margin: 0 !important;
+}
+
+.duco-contact__intro h2 {
+	line-height: 0.79;
+	letter-spacing: -0.015em;
+}
+
+.duco-contact__intro p {
+	max-width: 358px;
+	line-height: 1.5;
+	letter-spacing: -0.004em;
+}
+
+.duco-contact__form > * {
+	margin: 0 !important;
+}
+
+.duco-contact__form > p:empty {
+	display: none;
 }
 
 .duco-cf7 .duco-form,
 .duco-form {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 22px 24px;
+	gap: 22px 16px;
 }
 
 .duco-field {
 	display: grid;
-	gap: 6px;
+	gap: 10px;
 	align-content: start;
 }
 
@@ -380,15 +523,9 @@ body:has(.duco-hero) .duco-header:not(.is-solid) {
 }
 
 .duco-field label {
-	font-family: var(--duco-disp);
-	font-stretch: var(--wp--custom--stretch--label);
-	font-weight: 600;
-	font-size: 16px;
-}
-
-.duco-opt {
-	font-weight: 400;
-	color: var(--duco-grey);
+	font-size: 14px;
+	line-height: 1.2;
+	color: var(--duco-white);
 }
 
 .duco-form .wpcf7-form-control-wrap {
@@ -397,106 +534,98 @@ body:has(.duco-hero) .duco-header:not(.is-solid) {
 
 .duco-form input:not([type="checkbox"]):not([type="submit"]),
 .duco-form textarea {
-	font: 16px/1.4 var(--wp--preset--font-family--text);
+	font: 14px/1.3 var(--wp--preset--font-family--text);
 	color: var(--duco-white);
-	background: transparent;
-	border: 0;
-	border-bottom: 1px solid var(--wp--custom--tone--field-line);
+	background: var(--wp--custom--tone--field);
+	border: 1px solid var(--wp--custom--tone--field-line);
 	border-radius: 0;
-	padding: 10px 0;
+	padding: 15px 15px 14px;
 	width: 100%;
-	min-height: 44px;
+	height: 53px;
 	box-sizing: border-box;
+	transition: border-color 0.2s;
 }
 
 .duco-form textarea {
-	min-height: 140px;
-	height: 140px;
+	height: 138px;
+	min-height: 96px;
 	resize: vertical;
-	border: 1px solid var(--wp--custom--tone--field-line);
-	padding: 12px;
+	display: block;
 }
 
-.duco-form input:not([type="checkbox"]):not([type="submit"]):focus {
-	outline: none;
-	border-color: var(--duco-white);
-	box-shadow: 0 1px 0 var(--duco-white);
-}
-
+.duco-form input:not([type="checkbox"]):not([type="submit"]):focus,
 .duco-form textarea:focus {
 	outline: 1px solid var(--duco-white);
+	outline-offset: 0;
 	border-color: var(--duco-white);
 }
 
 .duco-form ::placeholder {
-	color: var(--wp--custom--tone--placeholder);
+	color: var(--wp--custom--tone--on-dark);
 	opacity: 1;
 }
 
 .duco-form [aria-invalid="true"] {
 	border-color: var(--duco-white) !important;
-	border-bottom-width: 2px !important;
+	border-width: 2px !important;
 }
 
-/* Checkbox row */
-.duco-field--check .wpcf7-list-item {
-	margin: 0;
-}
-
-.duco-field--check label {
-	display: flex;
-	gap: 10px;
-	align-items: center;
-	font-family: var(--wp--preset--font-family--text);
-	font-stretch: normal;
-	font-weight: 400;
-	font-size: 16px;
-	cursor: pointer;
-}
-
-.duco-field--check input {
-	width: 20px;
-	height: 20px;
-	margin: 0;
-	accent-color: var(--duco-white);
-}
-
-/* CF7 validation tips, styled like the prototype's inline errors */
+/* CF7 validation tips */
 .duco-form .wpcf7-not-valid-tip {
 	display: block;
-	margin-top: 6px;
-	min-height: 1.2em;
-	font-size: 14px;
-	font-style: italic;
+	margin-top: 8px;
+	font-size: 13px;
 	color: var(--duco-white);
 }
 
 .duco-form__foot {
 	position: relative;
 	display: flex;
-	flex-wrap: wrap;
 	align-items: center;
-	justify-content: space-between;
 	gap: 16px;
 }
 
-.duco-form__foot small {
-	color: var(--duco-grey);
-	font-size: 14px;
-	max-width: 28em;
+/* Filled button: the arrow sits on the wrapper because CF7 renders an <input>. */
+.duco-submit-wrap {
+	position: relative;
+	display: inline-flex;
+	color: var(--duco-black);
+}
+
+.duco-submit-wrap::after {
+	position: absolute;
+	right: 20px;
+	top: 50%;
+	width: 16px;
+	height: 16px;
+	margin-top: -8px;
+	pointer-events: none;
+}
+
+.duco-submit-wrap:hover {
+	color: var(--duco-white);
 }
 
 .duco-submit {
-	font-family: var(--duco-disp);
-	font-stretch: var(--wp--custom--stretch--label);
-	font-weight: 600;
-	font-size: 17px;
-	min-height: 48px;
-	padding: 0 22px;
+	font-family: var(--duco-mono);
+	font-weight: 500;
+	font-size: 12px;
+	line-height: 1.2;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	text-align: left;
+	color: inherit;
+	background-color: var(--duco-white);
 	border: 1px solid var(--duco-white);
 	border-radius: 0;
+	min-height: 50px;
+	padding: 0 66px 0 20px;
 	cursor: pointer;
 	transition: background-color 0.2s, color 0.2s;
+}
+
+.duco-submit-wrap:hover .duco-submit {
+	background-color: transparent;
 }
 
 .duco-submit:focus-visible {
@@ -504,30 +633,30 @@ body:has(.duco-hero) .duco-header:not(.is-solid) {
 	outline-offset: 3px;
 }
 
-/* Spinner sits under the button so it doesn't push it off the right edge. */
 .duco-cf7 .wpcf7-spinner {
 	position: absolute;
-	right: 0;
-	top: 100%;
-	margin: 10px 0 0;
-	background-color: var(--duco-grey);
+	left: 100%;
+	top: 13px;
+	margin: 0 0 0 16px;
+	background-color: var(--wp--custom--tone--on-dark);
 }
 
-/* Sent / error panel, like the prototype's "Thank you" card */
+/* Sent / error panel */
 .duco-cf7 .wpcf7-response-output {
-	margin: 28px 0 0 !important;
-	padding: 28px !important;
+	margin: 24px 0 0 !important;
+	padding: 24px !important;
 	border: 1px solid var(--wp--custom--tone--field-line) !important;
 	color: var(--wp--custom--tone--on-dark);
-	font-size: 17px;
+	font-size: 15px;
 }
 
 .duco-cf7.sent .wpcf7-response-output {
+	margin-top: 0 !important;
 	font-family: var(--duco-disp);
-	font-stretch: var(--wp--custom--stretch--display);
-	font-weight: 800;
+	font-weight: 700;
 	font-size: clamp(32px, 4vw, 48px);
-	line-height: 1;
+	line-height: 0.9;
+	text-transform: uppercase;
 	color: var(--duco-white);
 }
 
@@ -537,7 +666,7 @@ body:has(.duco-hero) .duco-header:not(.is-solid) {
 
 .duco-form-missing {
 	border: 1px dashed var(--wp--custom--tone--field-line);
-	padding: 28px;
+	padding: 24px;
 	color: var(--wp--custom--tone--on-dark);
 }
 
@@ -547,21 +676,44 @@ body:has(.duco-hero) .duco-header:not(.is-solid) {
 	margin-block-start: 0;
 }
 
-.duco-footer {
-	color: var(--wp--custom--tone--on-dark-quiet);
-	border-top: 1px solid var(--wp--custom--tone--line-dark);
+.duco-footer > * {
+	margin-block: 0;
 }
 
-.duco-footer p {
+.duco-colophon {
+	margin-top: 23px !important;
+	gap: 16px;
+	align-items: center;
+}
+
+.duco-colophon > * {
 	margin: 0;
+}
+
+.duco-logo--footer {
+	font-size: clamp(25px, 23.14px + 0.476vw, 30px) !important;
+	letter-spacing: -0.07em;
+}
+
+.duco-colophon__top a {
+	text-decoration: none;
+	letter-spacing: 0.05em;
+}
+
+.duco-colophon__top a::after {
+	content: "\00a0↑" / "";
+}
+
+.duco-colophon__top a:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
 }
 
 /* ---------- Inner pages ---------- */
 
 .duco-404 {
-	font-stretch: var(--wp--custom--stretch--hero);
 	line-height: 0.8;
-	margin: 0.2em 0 0.3em -0.03em;
+	margin: 0.2em 0 0.3em;
 }
 
 .duco-entry .wp-block-post-title a {
@@ -636,7 +788,7 @@ dialog.duco-lb::backdrop {
 }
 
 .duco-lb .duco-frame {
-	color: rgba(255, 255, 255, 0.7);
+	color: var(--wp--custom--tone--on-dark);
 }
 
 .duco-icon-btn {
@@ -646,10 +798,11 @@ dialog.duco-lb::backdrop {
 	min-height: 44px;
 	display: inline-grid;
 	place-items: center;
-	font-family: var(--duco-disp);
-	font-stretch: var(--wp--custom--stretch--label);
-	font-weight: 600;
-	font-size: 16px;
+	font-family: var(--duco-mono);
+	font-weight: 500;
+	font-size: 12px;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
 	padding: 0 6px;
 }
 
@@ -662,52 +815,83 @@ dialog.duco-lb::backdrop {
 	gap: 8px;
 }
 
+
 /* ---------- Responsive ---------- */
 
-@media (max-width: 860px) {
-	.duco-split.wp-block-columns {
-		flex-wrap: wrap !important;
+@media (max-width: 900px) {
+	.duco-header__discipline,
+	.duco-colophon__discipline {
+		display: none;
+	}
+}
+
+/* Columns stack at core's 782px breakpoint; the About photo goes under the text. */
+@media (max-width: 781px) {
+	.duco-profile.wp-block-columns {
+		flex-direction: column-reverse;
 	}
 
-	.duco-split > .wp-block-column {
-		flex-basis: 100% !important;
+	.duco-profile.wp-block-columns > .wp-block-column,
+	.duco-contact__cols.wp-block-columns > .wp-block-column {
+		flex-basis: auto !important;
+		width: 100%;
 	}
 
-	.duco-sticky {
-		position: static;
+	.duco-contact__intro p {
+		max-width: none;
+	}
+
+	.duco-contact__intro h2 {
+		white-space: nowrap;
+	}
+}
+
+@media (max-width: 700px) {
+	.duco-plates__row {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.duco-plate img {
+		height: auto !important;
+		aspect-ratio: 350 / 284;
+	}
+
+	.duco-work__head h2 {
+		white-space: normal;
+	}
+
+	.duco-work__note {
+		max-width: none;
+	}
+
+	.duco-hero__message {
+		flex-direction: column;
+		align-items: flex-start !important;
 	}
 }
 
 @media (max-width: 600px) {
-	.duco-plates {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 40px;
-	}
-
-	.duco-plates__col--r {
-		padding-top: 0;
-	}
-
-	.duco-plates .duco-plate--inset {
-		width: 100%;
-	}
-
 	.duco-cf7 .duco-form,
 	.duco-form {
 		grid-template-columns: minmax(0, 1fr);
+		gap: 18px;
 	}
 
-	.duco-nav,
-	.duco-nav .wp-block-navigation__container {
-		gap: 4px 16px;
+	.duco-submit-wrap,
+	.duco-submit {
+		width: 100%;
 	}
 
-	.duco-nav .wp-block-navigation-item__content {
-		font-size: 15px;
+	/* Keep the sending spinner inside the full-width button. */
+	.duco-cf7 .wpcf7-spinner {
+		left: auto;
+		right: 52px;
 	}
+}
 
-	.duco-hero.wp-block-cover {
-		min-height: 88svh !important;
+@media (max-width: 420px) {
+	.duco-hero__title {
+		white-space: normal;
 	}
 }
 

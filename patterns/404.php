@@ -8,8 +8,8 @@
  */
 
 ?>
-<!-- wp:paragraph {"className":"duco-frame-label"} -->
-<p class="duco-frame-label">404</p>
+<!-- wp:paragraph {"className":"duco-label"} -->
+<p class="duco-label">404</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":1,"fontSize":"colossal","className":"duco-404"} -->
 <h1 class="wp-block-heading duco-404 has-colossal-font-size">Missed it</h1>

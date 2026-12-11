@@ -3,9 +3,9 @@
  * "Plates" gallery style.
  *
  * A core Gallery block with the "Plates" style is re-rendered on the front end
- * as the prototype's offset two-column spread: photos alternate left/right,
- * the right column starts lower, every second photo in the left column is set
- * narrower and pushed right, and each photo gets a frame number (01A, 02A…).
+ * as the Selected work spread: photos sit in rows of two, alternating wide +
+ * narrow and narrow + wide, each with a numbered caption ("01 /  Title") and
+ * an optional moment on the right. Write the caption as "Title | Moment".
  *
  * Duco edits it as a normal gallery: add, remove, reorder, caption, alt text.
  * The lightbox in assets/js/duco.js reads the same markup.
@@ -32,61 +32,62 @@ function duco_render_plates( $html, $block ) {
 		return $html;
 	}
 
-	$columns = array(
-		'l' => '',
-		'r' => '',
-	);
-	$index   = 0;
-	$left    = 0;
+	$figures = array();
 
 	foreach ( $block['innerBlocks'] as $inner ) {
 		if ( 'core/image' !== $inner['blockName'] ) {
 			continue;
 		}
 
-		$side   = ( 0 === $index % 2 ) ? 'l' : 'r';
+		$index  = count( $figures );
 		$figure = render_block( $inner );
-		$frame  = sprintf( '%02dA', $index + 1 );
 
 		$tags = new WP_HTML_Tag_Processor( $figure );
 		if ( $tags->next_tag( 'figure' ) ) {
 			$tags->add_class( 'duco-plate' );
-			if ( 'l' === $side && 1 === $left % 2 ) {
-				$tags->add_class( 'duco-plate--inset' );
-			}
 			$tags->set_attribute( 'data-plate', (string) $index );
 		}
 		$figure = $tags->get_updated_html();
 
-		$frame_html = '<span class="duco-frame">' . esc_html( $frame ) . '</span>';
-		if ( preg_match( '#<figcaption[^>]*>.*?</figcaption>#s', $figure ) ) {
-			$figure = preg_replace(
-				'#(<figcaption[^>]*>)(.*?)(</figcaption>)#s',
-				'$1<span class="duco-plate__caption">$2</span>' . $frame_html . '$3',
-				$figure,
-				1
-			);
-		} else {
-			$pos = strrpos( $figure, '</figure>' );
-			if ( false !== $pos ) {
-				$figure = substr_replace(
-					$figure,
-					'<figcaption class="wp-element-caption"><span class="duco-plate__caption"></span>' . $frame_html . '</figcaption></figure>',
-					$pos,
-					strlen( '</figure>' )
-				);
-			}
+		// Split "Title | Moment" into its two parts.
+		$caption = '';
+		if ( preg_match( '#<figcaption[^>]*>(.*?)</figcaption>#s', $figure, $m ) ) {
+			$caption = $m[1];
+			$figure  = preg_replace( '#<figcaption[^>]*>.*?</figcaption>#s', '', $figure, 1 );
+		}
+		$parts  = explode( '|', $caption, 2 );
+		$title  = trim( $parts[0] );
+		$moment = isset( $parts[1] ) ? trim( $parts[1] ) : '';
+
+		$caption_html = sprintf(
+			'<figcaption class="wp-element-caption duco-plate__meta"><span class="duco-plate__title"><span class="duco-frame">%1$s</span><span class="duco-plate__caption">%2$s</span></span>%3$s</figcaption>',
+			esc_html( sprintf( '%02d /', $index + 1 ) ),
+			$title,
+			'' !== $moment ? '<span class="duco-plate__moment">' . $moment . '</span>' : ''
+		);
+
+		$pos = strrpos( $figure, '</figure>' );
+		if ( false !== $pos ) {
+			$figure = substr_replace( $figure, $caption_html . '</figure>', $pos, strlen( '</figure>' ) );
 		}
 
-		$columns[ $side ] .= $figure;
-		if ( 'l' === $side ) {
-			++$left;
-		}
-		++$index;
+		$figures[] = $figure;
 	}
 
-	if ( 0 === $index ) {
+	if ( ! $figures ) {
 		return $html;
+	}
+
+	$rows = '';
+	foreach ( array_chunk( $figures, 2 ) as $i => $pair ) {
+		$shape = 1 === count( $pair ) ? 'single' : ( 0 === $i % 2 ? 'wide-first' : 'narrow-first' );
+		$tall  = 0 === $i % 2 ? 'tall' : 'short';
+		$rows .= sprintf(
+			'<div class="duco-plates__row duco-plates__row--%1$s duco-plates__row--%2$s">%3$s</div>',
+			$shape,
+			$tall,
+			implode( '', $pair )
+		);
 	}
 
 	$classes = array( 'duco-plates', 'is-style-duco-plates' );
@@ -95,9 +96,8 @@ function duco_render_plates( $html, $block ) {
 	}
 
 	return sprintf(
-		'<div class="%1$s" data-duco-plates><div class="duco-plates__col duco-plates__col--l">%2$s</div><div class="duco-plates__col duco-plates__col--r">%3$s</div></div>',
+		'<div class="%1$s" data-duco-plates>%2$s</div>',
 		esc_attr( implode( ' ', $classes ) ),
-		$columns['l'],
-		$columns['r']
+		$rows
 	);
 }

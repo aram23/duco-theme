@@ -5,33 +5,41 @@
  * Categories: duco, call-to-action
  * Keywords: contact, form, enquiry, get in touch
  * Viewport Width: 1440
- * Description: Black band with a short invitation and the get-in-touch form (Contact Form 7). No pricing, no booking.
- *
- * The email address is a placeholder (hello@duco.example). Replace it.
+ * Description: Black band with an index line, a big "Get in touch." and the form (Contact Form 7). No pricing, no booking.
  *
  * @package Duco
  */
 
 ?>
-<!-- wp:group {"tagName":"section","anchor":"contact","align":"full","className":"duco-band duco-contact","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"backgroundColor":"black","textColor":"white","layout":{"type":"constrained","contentSize":"1240px"}} -->
-<section id="contact" class="wp-block-group alignfull duco-band duco-contact has-white-color has-black-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--40)">
-	<!-- wp:columns {"className":"duco-split","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|50"}}}} -->
-	<div class="wp-block-columns duco-split">
-		<!-- wp:column {"width":"41.67%","className":"duco-contact__intro"} -->
-		<div class="wp-block-column duco-contact__intro" style="flex-basis:41.67%">
-			<!-- wp:heading -->
-			<h2 class="wp-block-heading">Get in touch</h2>
+<!-- wp:group {"tagName":"section","anchor":"contact","align":"full","className":"duco-band duco-contact","style":{"spacing":{"padding":{"top":"clamp(52px, 44.6px + 1.9vw, 72px)","bottom":"var:preset|spacing|70","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"backgroundColor":"black","textColor":"white","layout":{"type":"constrained","contentSize":"1312px"}} -->
+<section id="contact" class="wp-block-group alignfull duco-band duco-contact has-white-color has-black-background-color has-text-color has-background" style="padding-top:clamp(52px, 44.6px + 1.9vw, 72px);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--40)">
+	<!-- wp:group {"className":"duco-index","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"top"}} -->
+	<div class="wp-block-group duco-index">
+		<!-- wp:paragraph {"className":"duco-label"} -->
+		<p class="duco-label">04 / Contact</p>
+		<!-- /wp:paragraph -->
+		<!-- wp:paragraph {"className":"duco-label duco-label--soft"} -->
+		<p class="duco-label duco-label--soft">Inquiries</p>
+		<!-- /wp:paragraph -->
+	</div>
+	<!-- /wp:group -->
+	<!-- wp:separator {"className":"duco-rule"} -->
+	<hr class="wp-block-separator has-alpha-channel-opacity duco-rule"/>
+	<!-- /wp:separator -->
+	<!-- wp:columns {"className":"duco-contact__cols"} -->
+	<div class="wp-block-columns duco-contact__cols">
+		<!-- wp:column {"width":"27.3%","className":"duco-contact__intro"} -->
+		<div class="wp-block-column duco-contact__intro" style="flex-basis:27.3%">
+			<!-- wp:heading {"fontSize":"xx-large"} -->
+			<h2 class="wp-block-heading has-xx-large-font-size">Get in touch.</h2>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph {"className":"duco-on-dark"} -->
-			<p class="duco-on-dark">Tell me a little about your day. I read every message myself and reply within a few days.</p>
-			<!-- /wp:paragraph -->
-			<!-- wp:paragraph {"className":"duco-on-dark duco-contact__alt"} -->
-			<p class="duco-on-dark duco-contact__alt">Rather write directly? <a href="mailto:hello@duco.example">hello@duco.example</a></p>
+			<p class="duco-on-dark">Planning a wedding? Tell me a little about the two of you and the day you have in mind.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->
-		<!-- wp:column {"width":"58.33%","className":"duco-contact__form"} -->
-		<div class="wp-block-column duco-contact__form" style="flex-basis:58.33%">
+		<!-- wp:column {"width":"48.2%","className":"duco-contact__form"} -->
+		<div class="wp-block-column duco-contact__form" style="flex-basis:48.2%">
 			<!-- wp:shortcode -->
 			[duco_enquiry_form]
 			<!-- /wp:shortcode -->

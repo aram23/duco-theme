@@ -5,20 +5,23 @@
  * Categories: header
  * Block Types: core/template-part/header
  * Inserter: no
- * Description: Name on the left, three anchor links on the right. Transparent over the hero, solid white once you scroll past it.
+ * Description: Black masthead: wordmark on the left, the discipline in the middle, three anchor links on the right. Stays at the top while you scroll.
  *
  * @package Duco
  */
 
 $home = trailingslashit( home_url() );
 ?>
-<!-- wp:group {"className":"duco-header","style":{"spacing":{"padding":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|20","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"blockGap":"16px"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group duco-header" style="padding-top:var(--wp--preset--spacing--20);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--20);padding-left:var(--wp--preset--spacing--40)">
+<!-- wp:group {"className":"duco-header","style":{"spacing":{"padding":{"top":"0","bottom":"0","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"blockGap":"16px"}},"backgroundColor":"black","textColor":"white","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group duco-header has-white-color has-black-background-color has-text-color has-background" style="padding-top:0;padding-right:var(--wp--preset--spacing--40);padding-bottom:0;padding-left:var(--wp--preset--spacing--40)">
 	<!-- wp:site-title {"level":0,"className":"duco-logo"} /-->
-	<!-- wp:navigation {"overlayMenu":"never","className":"duco-nav","ariaLabel":"Main","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"right"}} -->
+	<!-- wp:paragraph {"className":"duco-label duco-header__discipline"} -->
+	<p class="duco-label duco-header__discipline">Independent wedding photography</p>
+	<!-- /wp:paragraph -->
+	<!-- wp:navigation {"overlayMenu":"never","className":"duco-nav","ariaLabel":"Main","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"right"}} -->
 		<!-- wp:navigation-link {"label":"Work","url":"<?php echo esc_url( $home . '#work' ); ?>","kind":"custom","isTopLevelLink":true} /-->
 		<!-- wp:navigation-link {"label":"About","url":"<?php echo esc_url( $home . '#about' ); ?>","kind":"custom","isTopLevelLink":true} /-->
-		<!-- wp:navigation-link {"label":"Get in touch","url":"<?php echo esc_url( $home . '#contact' ); ?>","kind":"custom","isTopLevelLink":true} /-->
+		<!-- wp:navigation-link {"label":"Get in touch","url":"<?php echo esc_url( $home . '#contact' ); ?>","kind":"custom","className":"duco-nav__cta","isTopLevelLink":true} /-->
 	<!-- /wp:navigation -->
 </div>
 <!-- /wp:group -->
