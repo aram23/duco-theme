@@ -1,0 +1,83 @@
+<?php
+/**
+ * Duco theme setup.
+ *
+ * Design tokens (colour, type, spacing) live in theme.json.
+ * Component CSS lives in assets/css/duco.css, behaviour in assets/js/duco.js.
+ *
+ * @package Duco
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'DUCO_VERSION', wp_get_theme( get_template() )->get( 'Version' ) );
+
+require_once get_template_directory() . '/inc/plates.php';
+require_once get_template_directory() . '/inc/contact-form.php';
+require_once get_template_directory() . '/inc/bindings.php';
+
+add_action(
+	'after_setup_theme',
+	function () {
+		add_theme_support( 'editor-styles' );
+		add_editor_style( 'assets/css/duco.css' );
+		// Photos are the product: make sure large originals stay sharp in the lightbox.
+		add_image_size( 'duco-plate', 1600, 0 );
+	}
+);
+
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		wp_enqueue_style( 'duco', get_theme_file_uri( 'assets/css/duco.css' ), array(), DUCO_VERSION );
+		wp_enqueue_script(
+			'duco',
+			get_theme_file_uri( 'assets/js/duco.js' ),
+			array(),
+			DUCO_VERSION,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+	}
+);
+
+/**
+ * Block styles and pattern category.
+ */
+add_action(
+	'init',
+	function () {
+		register_block_style(
+			'core/gallery',
+			array(
+				'name'  => 'duco-plates',
+				'label' => __( 'Plates (offset two columns)', 'duco' ),
+			)
+		);
+		register_block_style(
+			'core/button',
+			array(
+				'name'  => 'duco-fill',
+				'label' => __( 'Filled', 'duco' ),
+			)
+		);
+		register_block_pattern_category(
+			'duco',
+			array( 'label' => __( 'Duco', 'duco' ) )
+		);
+	}
+);
+
+/**
+ * Helper for patterns: URL of a bundled placeholder image.
+ *
+ * @param string $file File name inside assets/images.
+ * @return string
+ */
+function duco_placeholder( $file ) {
+	return esc_url( get_theme_file_uri( 'assets/images/' . $file ) );
+}
