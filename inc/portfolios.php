@@ -160,3 +160,44 @@ function duco_portfolio_cards( $per_page, $inherit, $variant = 'grid' ) {
 	$html .= '</div><!-- /wp:query -->';
 	return $html;
 }
+
+/*
+ * Front pages saved in the Site Editor keep their own copy of the sections,
+ * so a theme update can't add the slider to them. Instead:
+ * - the old "three newest" teaser (saved before 0.4.0) no longer renders;
+ * - the slider is added right after "Over mij", unless the saved page already
+ *   has it (inserted by hand, or through the duco/front-page pattern).
+ */
+function duco_front_page_has_slider() {
+	global $_wp_current_template_content;
+	$content = (string) $_wp_current_template_content;
+	return false !== strpos( $content, 'duco-portfolios--home' ) || false !== strpos( $content, '"slug":"duco/front-page"' );
+}
+
+add_filter(
+	'render_block_core/group',
+	function ( $html, $block ) {
+		if ( ! is_front_page() ) {
+			return $html;
+		}
+		$class = ' ' . ( isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '' ) . ' ';
+
+		// Legacy teaser: replaced by the slider under "Over mij".
+		if ( false !== strpos( $class, ' duco-portfolios ' ) && false === strpos( $class, ' duco-portfolios--home ' ) && false === strpos( $class, ' duco-portfolios--all ' ) ) {
+			return '';
+		}
+
+		static $added = false;
+		if ( $added || false === strpos( $class, ' duco-about ' ) || duco_front_page_has_slider() ) {
+			return $html;
+		}
+		$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'duco/portfolios' );
+		if ( ! $pattern || empty( $pattern['content'] ) ) {
+			return $html;
+		}
+		$added = true;
+		return $html . do_blocks( $pattern['content'] );
+	},
+	20,
+	2
+);
