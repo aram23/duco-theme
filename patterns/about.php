@@ -21,57 +21,57 @@
 		<!-- wp:column {"width":"41.67%","className":"duco-split__aside"} -->
 		<div class="wp-block-column duco-split__aside" style="flex-basis:41.67%">
 			<!-- wp:heading {"className":"duco-sticky"} -->
-			<h2 class="wp-block-heading duco-sticky">How I work</h2>
+			<h2 class="wp-block-heading duco-sticky">Hoe ik werk</h2>
 			<!-- /wp:heading -->
 		</div>
 		<!-- /wp:column -->
 		<!-- wp:column {"width":"58.33%","className":"duco-about__body"} -->
 		<div class="wp-block-column duco-about__body" style="flex-basis:58.33%">
 			<!-- wp:paragraph {"fontSize":"lede"} -->
-			<p class="has-lede-font-size">I photograph the day as it goes, from the back of the room to the middle of the dance floor, and I deliver it in black and white.</p>
+			<p class="has-lede-font-size">Ik fotografeer de dag zoals hij loopt, van achter in de zaal tot midden op de dansvloer, en ik lever hem af in zwart-wit.</p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph {"fontSize":"medium"} -->
-			<p class="has-medium-font-size">No shot lists read out over a megaphone, and no twenty-minute group sessions while your guests wait for dinner. I'll ask for a few minutes with the two of you when the light is good, and the rest of the time I'm watching.</p>
+			<p class="has-medium-font-size">Geen shotlijst die door een megafoon wordt omgeroepen, en geen groepsfoto's van twintig minuten terwijl jullie gasten op het diner wachten. Als het licht goed is, vraag ik jullie twee om een paar minuten. De rest van de tijd kijk ik.</p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph {"fontSize":"medium"} -->
-			<p class="has-medium-font-size">Colour can wait. Without it you see faces, gestures and the shape of a room, and the pictures stop looking like a particular year.</p>
+			<p class="has-medium-font-size">Kleur kan wachten. Zonder kleur zie je gezichten, gebaren en de vorm van een ruimte, en zien de foto's er niet meer uit alsof ze uit één bepaald jaar komen.</p>
 			<!-- /wp:paragraph -->
 			<!-- wp:group {"className":"duco-facts","layout":{"type":"grid","minimumColumnWidth":"11em"}} -->
 			<div class="wp-block-group duco-facts">
 				<!-- wp:group {"className":"duco-fact","layout":{"type":"default"}} -->
 				<div class="wp-block-group duco-fact">
 					<!-- wp:paragraph {"className":"duco-fact__term"} -->
-					<p class="duco-fact__term">What you get</p>
+					<p class="duco-fact__term">Wat jullie krijgen</p>
 					<!-- /wp:paragraph -->
 					<!-- wp:paragraph {"className":"duco-fact__desc"} -->
-					<p class="duco-fact__desc">Edited black and white set, online gallery</p>
+					<p class="duco-fact__desc">Een bewerkte serie in zwart-wit, in een online galerij</p>
 					<!-- /wp:paragraph -->
 				</div>
 				<!-- /wp:group -->
 				<!-- wp:group {"className":"duco-fact","layout":{"type":"default"}} -->
 				<div class="wp-block-group duco-fact">
 					<!-- wp:paragraph {"className":"duco-fact__term"} -->
-					<p class="duco-fact__term">Where</p>
+					<p class="duco-fact__term">Waar</p>
 					<!-- /wp:paragraph -->
 					<!-- wp:paragraph {"className":"duco-fact__desc"} -->
-					<p class="duco-fact__desc">Wherever you're getting married</p>
+					<p class="duco-fact__desc">Waar jullie ook trouwen</p>
 					<!-- /wp:paragraph -->
 				</div>
 				<!-- /wp:group -->
 				<!-- wp:group {"className":"duco-fact","layout":{"type":"default"}} -->
 				<div class="wp-block-group duco-fact">
 					<!-- wp:paragraph {"className":"duco-fact__term"} -->
-					<p class="duco-fact__term">Availability</p>
+					<p class="duco-fact__term">Beschikbaarheid</p>
 					<!-- /wp:paragraph -->
 					<!-- wp:paragraph {"className":"duco-fact__desc"} -->
-					<p class="duco-fact__desc">Ask about your date below</p>
+					<p class="duco-fact__desc">Vraag hieronder naar jullie datum</p>
 					<!-- /wp:paragraph -->
 				</div>
 				<!-- /wp:group -->
 			</div>
 			<!-- /wp:group -->
 			<!-- wp:paragraph {"className":"duco-placeholder-note"} -->
-			<p class="duco-placeholder-note">Placeholder copy from the prototype, to be rewritten with Duco. Delete this line when the real text is in.</p>
+			<p class="duco-placeholder-note">Voorbeeldtekst uit het prototype, nog te herschrijven met Duco. Verwijder deze regel zodra de echte tekst erin staat.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->

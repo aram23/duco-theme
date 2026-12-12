@@ -1,0 +1,201 @@
+# Dutch translation for the Duco theme.
+msgid ""
+msgstr ""
+"Project-Id-Version: Duco 0.1.0\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: duco\n"
+
+#, php-format
+msgid "%1$s of %2$s"
+msgstr "%1$s van %2$s"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Current year"
+msgstr "Huidig jaar"
+
+msgid "Duco"
+msgstr "Duco"
+
+msgid "Filled"
+msgstr "Gevuld"
+
+msgid "Get in touch"
+msgstr "Neem contact op"
+
+msgid "Next photo"
+msgstr "Volgende foto"
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "Photo viewer"
+msgstr "Fotoviewer"
+
+msgid "Plates (offset two columns)"
+msgstr "Platen (verspringende twee kolommen)"
+
+msgid "Prev"
+msgstr "Vorige"
+
+msgid "Previous photo"
+msgstr "Vorige foto"
+
+msgid "View larger:"
+msgstr "Groter bekijken:"
+
+msgid "Install Contact Form 7"
+msgstr "Contact Form 7 installeren"
+
+msgid "Install and activate it under Plugins, then reload this page. Only logged-in admins see this note."
+msgstr "Installeer en activeer het onder Plugins en laad deze pagina daarna opnieuw. Alleen ingelogde beheerders zien deze melding."
+
+msgid "The Duco theme uses Contact Form 7 for its get-in-touch form."
+msgstr "Het Duco-thema gebruikt Contact Form 7 voor het contactformulier."
+
+msgid "The get-in-touch form needs Contact Form 7."
+msgstr "Het contactformulier heeft Contact Form 7 nodig."
+
+msgid "Black and white block theme for Duco, wedding photographer. Built like a printed photo book: a full-bleed hero with the name set huge, an offset two-column gallery that opens full screen, a short note on how he works and a get-in-touch form (Contact Form 7). No pricing, no booking."
+msgstr "Zwart-wit blokthema voor Duco, trouwfotograaf. Opgebouwd als een gedrukt fotoboek: een schermvullende hero met de naam groot in beeld, een verspringende galerij in twee kolommen die schermvullend opent, een korte tekst over hoe hij werkt en een contactformulier (Contact Form 7). Geen prijzen, geen boekingen."
+
+msgctxt "Pattern title"
+msgid "Contact: get in touch"
+msgstr "Contact: neem contact op"
+
+msgctxt "Pattern description"
+msgid "Black band with a short invitation and the get-in-touch form (Contact Form 7). No pricing, no booking."
+msgstr "Zwarte band met een korte uitnodiging en het contactformulier (Contact Form 7). Geen prijzen, geen boekingen."
+
+msgctxt "Pattern title"
+msgid "About: how I work"
+msgstr "Over mij: hoe ik werk"
+
+msgctxt "Pattern description"
+msgid "Section heading that sticks beside a short note on how Duco works, with three facts."
+msgstr "Sectiekop die blijft staan naast een korte tekst over hoe Duco werkt, met drie feiten."
+
+msgctxt "Pattern title"
+msgid "404 message"
+msgstr "404-melding"
+
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr "Footer"
+
+msgctxt "Pattern description"
+msgid "Black strip with the copyright (year updates itself) and a get-in-touch link."
+msgstr "Zwarte strook met het copyright (het jaar werkt zichzelf bij) en een contactlink."
+
+msgctxt "Pattern title"
+msgid "Header"
+msgstr "Header"
+
+msgctxt "Pattern description"
+msgid "Name on the left, three anchor links on the right. Transparent over the hero, solid white once you scroll past it."
+msgstr "Naam links, drie ankerlinks rechts. Transparant over de hero, effen wit zodra je erlangs scrolt."
+
+msgctxt "Pattern title"
+msgid "Hero: name across a full-bleed photo"
+msgstr "Hero: naam over een schermvullende foto"
+
+msgctxt "Pattern description"
+msgid "Full-screen photograph with the name set huge across its dark floor, a one-line promise and a get-in-touch button."
+msgstr "Schermvullende foto met de naam groot over de donkere onderkant, een belofte van één regel en een contactknop."
+
+msgctxt "Pattern title"
+msgid "Work: offset plate spread"
+msgstr "Werk: verspringende platen"
+
+msgctxt "Pattern description"
+msgid "\"Recent weddings\" heading with a note, then a gallery in the Plates style: an offset two-column spread with frame numbers that opens full screen."
+msgstr "Kop \"Recente bruiloften\" met een korte tekst, daarna een galerij in de stijl Platen: twee verspringende kolommen met beeldnummers die schermvullend opent."
+
+msgctxt "Color name"
+msgid "Black"
+msgstr "Zwart"
+
+msgctxt "Color name"
+msgid "White"
+msgstr "Wit"
+
+msgctxt "Color name"
+msgid "Grey"
+msgstr "Grijs"
+
+msgctxt "Duotone name"
+msgid "Monochrome"
+msgstr "Monochroom"
+
+msgctxt "Space size name"
+msgid "Hairline"
+msgstr "Haarlijn"
+
+msgctxt "Space size name"
+msgid "Tight"
+msgstr "Krap"
+
+msgctxt "Space size name"
+msgid "Small"
+msgstr "Klein"
+
+msgctxt "Space size name"
+msgid "Gutter"
+msgstr "Marge"
+
+msgctxt "Space size name"
+msgid "Split"
+msgstr "Splitsing"
+
+msgctxt "Space size name"
+msgid "Band"
+msgstr "Band"
+
+msgctxt "Font size name"
+msgid "Frame number"
+msgstr "Beeldnummer"
+
+msgctxt "Font size name"
+msgid "Caption"
+msgstr "Bijschrift"
+
+msgctxt "Font size name"
+msgid "Body"
+msgstr "Tekst"
+
+msgctxt "Font size name"
+msgid "Note"
+msgstr "Notitie"
+
+msgctxt "Font size name"
+msgid "Lede"
+msgstr "Intro"
+
+msgctxt "Font size name"
+msgid "Section heading"
+msgstr "Sectiekop"
+
+msgctxt "Font size name"
+msgid "Name"
+msgstr "Naam"
+
+msgctxt "Font family name"
+msgid "Archivo (display)"
+msgstr "Archivo (display)"
+
+msgctxt "Font family name"
+msgid "Newsreader (text)"
+msgstr "Newsreader (tekst)"
+
+msgctxt "Template part name"
+msgid "Header"
+msgstr "Header"
+
+msgctxt "Template part name"
+msgid "Footer"
+msgstr "Footer"

@@ -20,13 +20,13 @@
 		<!-- wp:column {"width":"41.67%","className":"duco-contact__intro"} -->
 		<div class="wp-block-column duco-contact__intro" style="flex-basis:41.67%">
 			<!-- wp:heading -->
-			<h2 class="wp-block-heading">Get in touch</h2>
+			<h2 class="wp-block-heading">Neem contact op</h2>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph {"className":"duco-on-dark"} -->
-			<p class="duco-on-dark">Tell me a little about your day. I read every message myself and reply within a few days.</p>
+			<p class="duco-on-dark">Vertel me iets over jullie dag. Ik lees elk bericht zelf en reageer binnen een paar dagen.</p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph {"className":"duco-on-dark duco-contact__alt"} -->
-			<p class="duco-on-dark duco-contact__alt">Rather write directly? <a href="mailto:hello@duco.example">hello@duco.example</a></p>
+			<p class="duco-on-dark duco-contact__alt">Liever direct mailen? <a href="mailto:hello@duco.example">hello@duco.example</a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->
