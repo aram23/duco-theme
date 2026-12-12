@@ -112,7 +112,7 @@ Where they show up:
 
 - **/portfolio/**: overview of all weddings, newest first, covers uncropped in two masonry columns (`templates/archive-duco_portfolio.html` → `patterns/portfolio-overview.php`).
 - **/portfolio/anna-tom/**: one wedding with its full gallery, followed by the contact form (`templates/single-duco_portfolio.html` → `patterns/portfolio-single.php`).
-- **Homepage**: "04 / Bruiloften", right under "Over mij", is a sideways slider with every published wedding, newest first (`patterns/portfolios.php`). Covers share one height and keep their own proportions; swipe, scroll, use the Vorige/Volgende buttons, or focus the row and use the arrow keys. No autoplay. It stays hidden until the first portfolio is published.
+- **Homepage**: "04 / Bruiloften", right under "Over mij", is a sideways slider with every published wedding, newest first (`patterns/portfolios.php`). Covers share one height and keep their own proportions; swipe, scroll, use the Vorige/Volgende buttons, or focus the row and use the arrow keys. No autoplay. It stays hidden until the first portfolio is published. If the front page was saved in the Site Editor before this section existed, the slider is still added under "Over mij" automatically (and the old three-card block is left out), so there's no need to reset the template.
 - **Menu**: "Portfolio" sits between "Werk" and "Over mij".
 
 Permalinks are refreshed automatically the first time the theme version changes. If /portfolio/ gives a 404 anyway, open Settings → Permalinks and click Save.
