@@ -94,7 +94,7 @@ add_action(
 			'core/gallery',
 			array(
 				'name'        => 'duco-plates',
-				'label'       => __( 'Plates (offset two columns)', 'duco' ),
+				'label'       => __( 'Plates (three columns)', 'duco' ),
 			)
 		);
 		register_block_style(

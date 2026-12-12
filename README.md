@@ -1,6 +1,6 @@
 # Duco: WordPress block theme
 
-Black and white block theme for Duco, wedding photographer. It follows the Figma file **Duco — Wedding photography** (desktop frame 1440, mobile frame 390): a black masthead, a full-bleed hero, a "Selected work" gallery in rows of two that opens full screen, an About band and a get-in-touch form. There's no pricing and no booking.
+Black and white block theme for Duco, wedding photographer. It follows the Figma file **Duco — Wedding photography** (desktop frame 1440, mobile frame 390): a black masthead, a full-bleed hero, a "Selected work" gallery in three columns that opens full screen, an About band and a get-in-touch form. There's no pricing and no booking.
 
 Requires WordPress 6.6+ and PHP 7.4+. The form needs **Contact Form 7**.
 
@@ -48,12 +48,12 @@ Tokens live in `theme.json`, component CSS in `assets/css/duco.css`. Fluid sizes
 
 Duco edits it as a normal core Gallery block: add, remove, reorder, caption, alt text. With the **Plates** style selected, the front end re-renders it as the Figma spread:
 
-- photos go in rows of two: wide + narrow, then narrow + wide, then repeat (a last odd photo runs full width)
-- every photo is shown whole, at its own proportions, aligned to the top of its row. Choose the **Plates, cropped to even rows** style instead to crop them to the Figma row heights (odd rows 445/1312 of the width, even rows 382/1312)
+- photos go in three columns, dealt left to right (01, 02, 03 across the top, then 04 under 01…), so portrait and landscape photos stack without gaps
+- every photo is shown whole, at its own proportions. Choose the **Plates, cropped to even rows** style instead to crop them all to 4:5 in even rows of three
 - each caption gets a frame number (`01 /`, `02 /`…)
 - write captions as **`Title | Moment`**: "The confetti rush | The ceremony" sets the title next to the number and the moment small on the right
 - clicking a photo opens the full-screen viewer (swipe, arrow keys, Prev/Next, Esc)
-- below 700px wide the rows stack into one column
+- below 900px wide the columns fold into rows of two (back in gallery order), below 700px into one column
 
 The "04 frames / Monochrome" label above the gallery is plain text in the pattern: update the count if the number of photos changes.
 
@@ -64,7 +64,7 @@ The front page template inserts its four sections as one multi-block pattern (`p
 
 With the cropped gallery style, gallery photos are cropped to fixed shapes, and the About photo always is. By default the crop keeps the centre of the photo. To keep the top or bottom instead (say, so heads aren't cut off), select the image in **Appearance → Editor → Templates → Front Page** and pick **Keep top**, **Keep centre** or **Keep bottom** under **Styles** in the right sidebar. The hero photo uses the Cover block's **Focal point** picker instead, which can be set anywhere.
 
-In the editor the gallery shows as a plain two-column grid.
+In the editor the gallery shows as a plain three-column grid.
 
 ## Contact form
 
