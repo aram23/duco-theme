@@ -93,6 +93,22 @@ add_action(
 				'label' => __( 'Plates (offset two columns)', 'duco' ),
 			)
 		);
+		// Crop choice for photos cropped to a fixed shape (gallery, About).
+		foreach (
+			array(
+				'duco-crop-top'    => __( 'Keep top', 'duco' ),
+				'duco-crop-center' => __( 'Keep centre', 'duco' ),
+				'duco-crop-bottom' => __( 'Keep bottom', 'duco' ),
+			) as $duco_style => $duco_label
+		) {
+			register_block_style(
+				'core/image',
+				array(
+					'name'  => $duco_style,
+					'label' => $duco_label,
+				)
+			);
+		}
 		register_block_style(
 			'core/button',
 			array(
