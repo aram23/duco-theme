@@ -3,10 +3,12 @@
  * "Plates" gallery style.
  *
  * A core Gallery block with the "Plates" style is re-rendered on the front end
- * as the Selected work spread: photos sit in rows of two, alternating wide +
- * narrow and narrow + wide. "Plates" shows every photo whole, at its own
- * proportions; "Plates, cropped to even rows" crops them to the Figma row
- * heights (the Image block's Keep top/centre/bottom style picks the crop).
+ * as the Selected work spread, in three columns (two on tablets, one on
+ * phones). "Plates" shows every photo whole, at its own proportions, stacked
+ * in three columns that are dealt left to right (01, 02, 03 across the top),
+ * so mixed portrait and landscape photos leave no gaps. "Plates, cropped to
+ * even rows" crops them all to 4:5 in plain rows of three (the Image block's
+ * Keep top/centre/bottom style picks the crop).
  * Each photo gets a numbered caption ("01 /  Title") and
  * an optional moment on the right. Write the caption as "Title | Moment".
  *
@@ -51,6 +53,9 @@ function duco_render_plates( $html, $block ) {
 		if ( $tags->next_tag( 'figure' ) ) {
 			$tags->add_class( 'duco-plate' );
 			$tags->set_attribute( 'data-plate', (string) $index );
+			// Gallery order, used when the columns fold into rows on tablets.
+			$style = (string) $tags->get_attribute( 'style' );
+			$tags->set_attribute( 'style', trim( $style . ( '' !== $style ? ';' : '' ) . '--duco-i:' . $index, ';' ) );
 		}
 		$figure = $tags->get_updated_html();
 
@@ -83,16 +88,16 @@ function duco_render_plates( $html, $block ) {
 		return $html;
 	}
 
-	$rows = '';
-	foreach ( array_chunk( $figures, 2 ) as $i => $pair ) {
-		$shape = 1 === count( $pair ) ? 'single' : ( 0 === $i % 2 ? 'wide-first' : 'narrow-first' );
-		$tall  = 0 === $i % 2 ? 'tall' : 'short';
-		$rows .= sprintf(
-			'<div class="duco-plates__row duco-plates__row--%1$s duco-plates__row--%2$s">%3$s</div>',
-			$shape,
-			$tall,
-			implode( '', $pair )
-		);
+	if ( $cropped ) {
+		// Even crops line up as plain rows of three.
+		$rows = implode( '', $figures );
+	} else {
+		// Whole photos: deal them into three stacked columns.
+		$cols = array( '', '', '' );
+		foreach ( $figures as $i => $figure ) {
+			$cols[ $i % 3 ] .= $figure;
+		}
+		$rows = '<div class="duco-plates__col">' . implode( '</div><div class="duco-plates__col">', $cols ) . '</div>';
 	}
 
 	$classes = array( 'duco-plates', 'is-style-duco-plates' );

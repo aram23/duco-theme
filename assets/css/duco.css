@@ -305,28 +305,24 @@ body {
 }
 
 .duco-plates {
+	--duco-plate-cols: 3;
+	--duco-plate-gap: clamp(32px, 26.3px + 1.43vw, 42px);
 	display: grid;
-	gap: clamp(24px, 17.1px + 1.71vw, 42px);
-}
-
-.duco-plates__row {
-	container-type: inline-size;
-	display: grid;
-	gap: 24px;
+	grid-template-columns: repeat(var(--duco-plate-cols), minmax(0, 1fr));
+	gap: var(--duco-plate-gap) 24px;
 	align-items: start;
-	--duco-row-h: calc(100cqw * 445 / 1312);
 }
 
-.duco-plates__row--short {
-	--duco-row-h: calc(100cqw * 382 / 1312);
+/* Whole photos: three stacked columns (see inc/plates.php). */
+.duco-plates__col {
+	display: flex;
+	flex-direction: column;
+	gap: var(--duco-plate-gap);
+	min-width: 0;
 }
 
-.duco-plates__row--wide-first {
-	grid-template-columns: minmax(0, 800fr) minmax(0, 488fr);
-}
-
-.duco-plates__row--narrow-first {
-	grid-template-columns: minmax(0, 488fr) minmax(0, 800fr);
+.duco-plates .duco-plate {
+	order: var(--duco-i, 0);
 }
 
 .duco-plates .duco-plate {
@@ -345,9 +341,10 @@ body {
 	transition: filter 0.35s;
 }
 
-/* "Plates, cropped to even rows": every photo in a row gets the Figma row height. */
+/* "Plates, cropped to even rows": every photo cropped to the same 4:5 frame. */
 .duco-plates--cropped .duco-plate img {
-	height: var(--duco-row-h) !important;
+	height: auto !important;
+	aspect-ratio: 4 / 5;
 	object-fit: cover;
 }
 
@@ -423,11 +420,11 @@ body {
 	object-position: 50% 100% !important;
 }
 
-/* Editor: the Plates gallery shows as a simple two-column grid while editing. */
+/* Editor: the Plates gallery shows as the same three-column grid while editing. */
 .editor-styles-wrapper .wp-block-gallery.is-style-duco-plates,
 .editor-styles-wrapper .wp-block-gallery.is-style-duco-plates-cropped {
 	display: grid;
-	grid-template-columns: minmax(0, 800fr) minmax(0, 488fr);
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 24px;
 	align-items: start;
 }
@@ -1111,6 +1108,15 @@ dialog.duco-lb::backdrop {
 		--duco-cols: 2;
 	}
 
+	/* Columns fold into rows of two, back in gallery order. */
+	.duco-plates {
+		--duco-plate-cols: 2;
+	}
+
+	.duco-plates__col {
+		display: contents;
+	}
+
 	.duco-header__discipline,
 	.duco-colophon__discipline {
 		display: none;
@@ -1154,13 +1160,8 @@ dialog.duco-lb::backdrop {
 		columns: 1;
 	}
 
-	.duco-plates__row {
-		grid-template-columns: minmax(0, 1fr) !important;
-	}
-
-	.duco-plates--cropped .duco-plate img {
-		height: auto !important;
-		aspect-ratio: 350 / 284;
+	.duco-plates {
+		--duco-plate-cols: 1;
 	}
 
 	.duco-work__head h2 {
