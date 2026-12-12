@@ -21,6 +21,7 @@ require_once get_template_directory() . '/inc/bindings.php';
 add_action(
 	'after_setup_theme',
 	function () {
+		load_theme_textdomain( 'duco', get_template_directory() . '/languages' );
 		add_theme_support( 'editor-styles' );
 		add_editor_style( 'assets/css/duco.css' );
 		// Photos are the product: make sure large originals stay sharp in the lightbox.
@@ -42,6 +43,39 @@ add_action(
 				'in_footer' => true,
 			)
 		);
+		// Lightbox labels, translated through the theme's text domain.
+		wp_localize_script(
+			'duco',
+			'ducoL10n',
+			array(
+				'viewer'    => __( 'Photo viewer', 'duco' ),
+				'close'     => __( 'Close', 'duco' ),
+				'prev'      => __( 'Prev', 'duco' ),
+				'next'      => __( 'Next', 'duco' ),
+				'prevPhoto' => __( 'Previous photo', 'duco' ),
+				'nextPhoto' => __( 'Next photo', 'duco' ),
+				'viewLarge' => __( 'View larger:', 'duco' ),
+				'photo'     => __( 'photo', 'duco' ),
+			)
+		);
+	}
+);
+
+/**
+ * The site is Dutch: always announce it as nl-NL on the front end, so screen
+ * readers, browsers and search engines get it right even before Settings →
+ * General → Site Language is set to Nederlands.
+ */
+add_filter(
+	'language_attributes',
+	function ( $output ) {
+		if ( is_admin() ) {
+			return $output;
+		}
+		if ( false !== strpos( $output, 'lang=' ) ) {
+			return preg_replace( '/lang="[^"]*"/', 'lang="nl-NL"', $output );
+		}
+		return trim( $output . ' lang="nl-NL"' );
 	}
 );
 

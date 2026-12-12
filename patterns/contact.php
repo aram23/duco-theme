@@ -19,7 +19,7 @@
 		<p class="duco-label">04 / Contact</p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph {"className":"duco-label duco-label--soft"} -->
-		<p class="duco-label duco-label--soft">Inquiries</p>
+		<p class="duco-label duco-label--soft">Aanvragen</p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
@@ -31,10 +31,10 @@
 		<!-- wp:column {"width":"27.3%","className":"duco-contact__intro"} -->
 		<div class="wp-block-column duco-contact__intro" style="flex-basis:27.3%">
 			<!-- wp:heading {"fontSize":"xx-large"} -->
-			<h2 class="wp-block-heading has-xx-large-font-size">Get in touch.</h2>
+			<h2 class="wp-block-heading has-xx-large-font-size">Zeg het maar.</h2>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph {"className":"duco-on-dark"} -->
-			<p class="duco-on-dark">Planning a wedding? Tell me a little about the two of you and the day you have in mind.</p>
+			<p class="duco-on-dark">Gaan jullie trouwen? Vertel me iets over jullie twee en de dag die jullie voor ogen hebben.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->

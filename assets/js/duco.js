@@ -3,6 +3,20 @@
  * No dependencies. Everything degrades to a plain page without JS.
  */
 ( () => {
+	const t = Object.assign(
+		{
+			viewer: 'Fotoviewer',
+			close: 'Sluiten',
+			prev: 'Vorige',
+			next: 'Volgende',
+			prevPhoto: 'Vorige foto',
+			nextPhoto: 'Volgende foto',
+			viewLarge: 'Groter bekijken:',
+			photo: 'foto',
+		},
+		window.ducoL10n || {}
+	);
+	const esc = ( s ) => String( s ).replace( /[&<>"]/g, ( c ) => ( { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ c ] ) );
 	const reduceMotion = () => matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
 	/* Mark the current section in the nav (one-page links only). */
@@ -42,20 +56,20 @@
 
 		const lb = document.createElement( 'dialog' );
 		lb.className = 'duco-lb';
-		lb.setAttribute( 'aria-label', 'Photo viewer' );
+		lb.setAttribute( 'aria-label', t.viewer );
 		lb.innerHTML = `
 			<div class="duco-lb__inner">
 				<div class="duco-lb__top">
 					<span class="duco-frame" data-count></span>
 					<span class="duco-plate__moment" data-moment></span>
-					<button class="duco-icon-btn" type="button" data-close>Close</button>
+					<button class="duco-icon-btn" type="button" data-close>${ esc( t.close ) }</button>
 				</div>
 				<div class="duco-lb__strip" tabindex="0"></div>
 				<div class="duco-lb__bot">
 					<p class="duco-lb__cap" data-cap></p>
 					<div class="duco-lb__nav">
-						<button class="duco-icon-btn" type="button" data-prev aria-label="Previous photo">Prev</button>
-						<button class="duco-icon-btn" type="button" data-next aria-label="Next photo">Next</button>
+						<button class="duco-icon-btn" type="button" data-prev aria-label="${ esc( t.prevPhoto ) }">${ esc( t.prev ) }</button>
+						<button class="duco-icon-btn" type="button" data-next aria-label="${ esc( t.nextPhoto ) }">${ esc( t.next ) }</button>
 					</div>
 				</div>
 			</div>`;
@@ -113,7 +127,7 @@
 			const btn = document.createElement( 'button' );
 			btn.type = 'button';
 			btn.className = 'duco-plate__open';
-			btn.setAttribute( 'aria-label', 'View larger: ' + ( d.cap || d.img.alt || `photo ${ i + 1 }` ) );
+			btn.setAttribute( 'aria-label', t.viewLarge + ' ' + ( d.cap || d.img.alt || `${ t.photo } ${ i + 1 }` ) );
 			const target = d.img.closest( 'a' ) || d.img;
 			target.replaceWith( btn );
 			btn.appendChild( d.img );
