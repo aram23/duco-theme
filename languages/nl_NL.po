@@ -283,3 +283,6 @@ msgstr "Volgende bruiloft"
 
 msgid "Weddings"
 msgstr "Bruiloften"
+
+msgid "Replace this text with your terms and conditions, then publish the page."
+msgstr "Vervang deze tekst door je algemene voorwaarden en publiceer de pagina."
