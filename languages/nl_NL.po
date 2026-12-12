@@ -1,0 +1,216 @@
+# Dutch translation for the Duco theme.
+msgid ""
+msgstr ""
+"Project-Id-Version: Duco 0.1.0\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: duco\n"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Current year"
+msgstr "Huidig jaar"
+
+msgid "Duco"
+msgstr "Duco"
+
+msgid "Filled"
+msgstr "Gevuld"
+
+msgid "Get in touch"
+msgstr "Neem contact op"
+
+msgid "Next photo"
+msgstr "Volgende foto"
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "Photo viewer"
+msgstr "Fotoviewer"
+
+msgid "Plates (offset two columns)"
+msgstr "Platen (rijen van twee)"
+
+msgid "Prev"
+msgstr "Vorige"
+
+msgid "Previous photo"
+msgstr "Vorige foto"
+
+msgid "View larger:"
+msgstr "Groter bekijken:"
+
+msgid "photo"
+msgstr "foto"
+
+msgid "Install Contact Form 7"
+msgstr "Contact Form 7 installeren"
+
+msgid "Install and activate it under Plugins, then reload this page. Only logged-in admins see this note."
+msgstr "Installeer en activeer het onder Plugins en laad deze pagina daarna opnieuw. Alleen ingelogde beheerders zien deze melding."
+
+msgid "The Duco theme uses Contact Form 7 for its get-in-touch form."
+msgstr "Het Duco-thema gebruikt Contact Form 7 voor het contactformulier."
+
+msgid "The get-in-touch form needs Contact Form 7."
+msgstr "Het contactformulier heeft Contact Form 7 nodig."
+
+msgid "Black and white block theme for Duco, wedding photographer, built from the Figma design \"Duco — Wedding photography\". A black masthead, a full-bleed hero with an index line, a Selected work gallery in rows of two that opens full screen, an About band and a get-in-touch form (Contact Form 7). No pricing, no booking."
+msgstr "Zwart-wit blokthema voor Duco, trouwfotograaf, gebouwd op het Figma-ontwerp \"Duco — Wedding photography\". Een zwarte kop, een schermvullende hero met indexregel, een galerij met uitgelicht werk in rijen van twee die schermvullend opent, een Over mij-band en een contactformulier (Contact Form 7). Geen prijzen, geen boekingen."
+
+msgctxt "Pattern title"
+msgid "About: hey, I'm Duco"
+msgstr "Over mij: hé, Duco hier"
+
+msgctxt "Pattern description"
+msgid "Stone band with an index line, a portrait of Duco at work and a short introduction."
+msgstr "Stenen band met een indexregel, een portret van Duco aan het werk en een korte introductie."
+
+msgctxt "Pattern title"
+msgid "Contact: get in touch"
+msgstr "Contact: zeg het maar"
+
+msgctxt "Pattern description"
+msgid "Black band with an index line, a big \"Get in touch.\" and the form (Contact Form 7). No pricing, no booking."
+msgstr "Zwarte band met een indexregel, een grote kop \"Zeg het maar.\" en het formulier (Contact Form 7). Geen prijzen, geen boekingen."
+
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr "Footer"
+
+msgctxt "Pattern description"
+msgid "Black colophon under a hairline: wordmark, discipline and a back-to-top link."
+msgstr "Zwart colofon onder een haarlijn: woordmerk, vakgebied en een link terug naar boven."
+
+msgctxt "Pattern title"
+msgid "404 message"
+msgstr "404-melding"
+
+msgctxt "Pattern title"
+msgid "Hero: weddings, unfiltered"
+msgstr "Hero: bruiloften, ongeremd"
+
+msgctxt "Pattern description"
+msgid "Full-bleed photograph with an index line along the top, the two-line statement and a one-line promise along the bottom, and an \"Explore the work\" cue."
+msgstr "Schermvullende foto met een indexregel bovenaan, de statement van twee regels en een belofte van één regel onderaan, en een knop \"Bekijk het werk\"."
+
+msgctxt "Pattern title"
+msgid "Work: selected work"
+msgstr "Werk: uitgelicht werk"
+
+msgctxt "Pattern description"
+msgid "Index line, \"Selected work.\" heading with a short note, then a gallery in the Plates style: rows of two (wide + narrow, then narrow + wide) with numbered captions. Opens full screen."
+msgstr "Indexregel, kop \"Uitgelicht werk.\" met een korte tekst, daarna een galerij in de stijl Platen: rijen van twee (breed + smal, dan smal + breed) met genummerde bijschriften. Opent schermvullend."
+
+msgctxt "Pattern title"
+msgid "Header"
+msgstr "Header"
+
+msgctxt "Pattern description"
+msgid "Black masthead: wordmark on the left, the discipline in the middle, three anchor links on the right. Stays at the top while you scroll."
+msgstr "Zwarte kop: woordmerk links, het vakgebied in het midden, drie ankerlinks rechts. Blijft bovenaan staan terwijl je scrolt."
+
+msgctxt "Color name"
+msgid "Ink"
+msgstr "Inkt"
+
+msgctxt "Color name"
+msgid "Paper white"
+msgstr "Papierwit"
+
+msgctxt "Color name"
+msgid "Paper"
+msgstr "Papier"
+
+msgctxt "Color name"
+msgid "Stone"
+msgstr "Steen"
+
+msgctxt "Color name"
+msgid "Grey"
+msgstr "Grijs"
+
+msgctxt "Duotone name"
+msgid "Monochrome"
+msgstr "Monochroom"
+
+msgctxt "Space size name"
+msgid "Hairline"
+msgstr "Haarlijn"
+
+msgctxt "Space size name"
+msgid "Tight"
+msgstr "Krap"
+
+msgctxt "Space size name"
+msgid "Small"
+msgstr "Klein"
+
+msgctxt "Space size name"
+msgid "Gutter"
+msgstr "Marge"
+
+msgctxt "Space size name"
+msgid "Stack"
+msgstr "Stapel"
+
+msgctxt "Space size name"
+msgid "Band"
+msgstr "Band"
+
+msgctxt "Space size name"
+msgid "Band end"
+msgstr "Einde band"
+
+msgctxt "Font family name"
+msgid "Barlow Condensed (display)"
+msgstr "Barlow Condensed (display)"
+
+msgctxt "Font family name"
+msgid "Inter (text)"
+msgstr "Inter (tekst)"
+
+msgctxt "Font family name"
+msgid "IBM Plex Mono (labels)"
+msgstr "IBM Plex Mono (labels)"
+
+msgctxt "Font size name"
+msgid "Label (mono)"
+msgstr "Label (mono)"
+
+msgctxt "Font size name"
+msgid "Small"
+msgstr "Klein"
+
+msgctxt "Font size name"
+msgid "Body"
+msgstr "Tekst"
+
+msgctxt "Font size name"
+msgid "Lead"
+msgstr "Intro"
+
+msgctxt "Font size name"
+msgid "Section heading"
+msgstr "Sectiekop"
+
+msgctxt "Font size name"
+msgid "Statement"
+msgstr "Statement"
+
+msgctxt "Font size name"
+msgid "Hero"
+msgstr "Hero"
+
+msgctxt "Template part name"
+msgid "Header"
+msgstr "Header"
+
+msgctxt "Template part name"
+msgid "Footer"
+msgstr "Footer"

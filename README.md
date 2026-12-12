@@ -8,8 +8,18 @@ Requires WordPress 6.6+ and PHP 7.4+. The form needs **Contact Form 7**.
 
 1. Copy this folder to `wp-content/themes/duco` (or zip it and upload under Appearance → Themes).
 2. Activate **Duco**.
-3. Install and activate **Contact Form 7**. On the next admin page load the theme creates a CF7 form called "Get in touch" (name, email, message) and wires it into the contact section.
+3. Install and activate **Contact Form 7**. On the next admin page load the theme creates a CF7 form called "Neem contact op" (name, email, message, in Dutch) and wires it into the contact section.
 4. Settings → Reading: a static front page isn't needed. `front-page.html` renders the one-page layout either way.
+
+## Language: Dutch
+
+All visitor-facing text is Dutch, and the front end always outputs `<html lang="nl-NL">`.
+
+- **Site Language:** set **Settings → General → Site Language** to **Nederlands**. That switches wp-admin, dates, pagination and Contact Form 7's own strings to Dutch, and loads `languages/nl_NL.mo`.
+- **Theme strings** in PHP (admin notes, block style labels, pattern titles, `theme.json` preset names) and the lightbox labels use the `duco` text domain. Translations live in `languages/nl_NL.po` (source) and `languages/nl_NL.mo` (compiled). Edit the `.po` in Poedit or Loco Translate and recompile when strings change.
+- **Contact form:** a new install creates the form in Dutch. A form the theme created in English (either earlier release) is switched to Dutch once, on the next admin page load, but only if its fields were never edited.
+- **Site Editor:** templates or parts customised in the Site Editor live in the database and override the theme files. If something still shows English, open it in Appearance → Editor and reset it.
+- **Display headings** were chosen to fit the same widths as the English: "Bruiloften. / Ongeremd." still fits on one line per word at 375px, "Zeg het maar." stays on one line on mobile, and "Hé, Duco hier." fits the About column on desktop.
 
 ## Structure
 
@@ -29,7 +39,7 @@ Tokens live in `theme.json`, component CSS in `assets/css/duco.css`. Fluid sizes
 
 - **Palette:** Ink `#0b0b0b` (`black`), Paper white `#fafaf7` (`white`), Paper `#f6f6f3` (gallery band), Stone `#eaeae6` (About band), Grey `#54544f`. Text and hairline tints (`#0e0e0e`, `#4a4a47`, `#b2b2ad`, `#c2c2bd`, field `#131313`, rules at 20–30% alpha) sit in `settings.custom.tone` (`--wp--custom--tone--*`) and aren't offered as colours. Custom colours and gradients stay off in the editor.
 - **Type:** Barlow Condensed Bold for display (uppercase), Inter 400/700 for text and the wordmark, IBM Plex Mono Medium for index lines, labels and buttons. All self-hosted in `assets/fonts` (latin + latin-ext, SIL Open Font License, from Fontsource), so there are no Google Fonts requests.
-- **Display sizes:** hero 74→136, section heading 55→108, About 58→106, "Get in touch." 65→116 (mobile→desktop, px).
+- **Display sizes:** hero 74→136, section heading 55→108, About 58→106, "Zeg het maar." 65→116 (mobile→desktop, px).
 - **Spacing:** `40` gutter 20→64, `60`/`70` band top/bottom padding, content width 1312.
 - The ↗ arrow is drawn as a CSS mask because the font subsets don't include U+2197. ↓ and ↑ come from the fonts.
 - The wordmark adds the full stop in CSS: keep the site title as plain "Duco".
@@ -51,7 +61,7 @@ In the editor the gallery shows as a plain two-column grid.
 
 ## Contact form
 
-`[duco_enquiry_form]` renders the theme's CF7 form: Name, Email, Message and a "Send message" button. Edit fields, recipient (defaults to the site admin email) and messages under **Contact → Contact Forms → Get in touch**. Replies go straight to the sender, because the form sets `Reply-To: [your-email]`. Keep the `duco-form` / `duco-field` / `duco-submit-wrap` markup if you edit the form, because the layout depends on it.
+`[duco_enquiry_form]` renders the theme's CF7 form: Naam, E-mail, Bericht and a "Verstuur bericht" button. Edit fields, recipient (defaults to the site admin email) and messages under **Contact → Contactformulieren → Neem contact op**. Replies go straight to the sender, because the form sets `Reply-To: [your-email]`. Keep the `duco-form` / `duco-field` / `duco-submit-wrap` markup if you edit the form, because the layout depends on it.
 
 Sites that already have the form from version 0.1 (with date, place and a "date is flexible" checkbox) are moved to the new three fields on the next admin page load, but only if the form was never edited. An edited form is left alone.
 

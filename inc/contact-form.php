@@ -4,7 +4,7 @@
  *
  * The contact pattern contains the shortcode [duco_enquiry_form]. When
  * Contact Form 7 is active, the theme creates one form called
- * "Get in touch" (once) with the design's fields and renders it here.
+ * "Neem contact op" (once) with the design's fields, in Dutch, and renders it here.
  * Duco can then edit fields, recipient and messages under Contact → Contact Forms.
  *
  * To use a different CF7 form, replace the shortcode in the pattern with
@@ -20,11 +20,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 const DUCO_FORM_OPTION = 'duco_enquiry_form_id';
 
 /**
- * Field markup for the CF7 form: name, email, message, as in the design.
+ * Field markup for the CF7 form: name, email, message, as in the design. Dutch.
  *
  * @return string
  */
 function duco_enquiry_form_template() {
+	return <<<'CF7'
+<div class="duco-form">
+<div class="duco-field">
+<label for="f-name">Naam</label>
+[text* your-name id:f-name autocomplete:name placeholder "Jullie namen"]
+</div>
+<div class="duco-field">
+<label for="f-email">E-mail</label>
+[email* your-email id:f-email autocomplete:email placeholder "naam@voorbeeld.nl"]
+</div>
+<div class="duco-field duco-field--full">
+<label for="f-msg">Bericht</label>
+[textarea* your-message id:f-msg minlength:10 placeholder "Vertel me wat jullie van plan zijn…"]
+</div>
+<div class="duco-form__foot">
+<span class="duco-submit-wrap">[submit class:duco-submit "Verstuur bericht"]</span>
+</div>
+</div>
+CF7;
+}
+
+/**
+ * English field markup of the redesign release, before the Dutch translation.
+ * Kept only to recognise untouched forms so they can be upgraded.
+ *
+ * @return string
+ */
+function duco_enquiry_form_template_v2() {
 	return <<<'CF7'
 <div class="duco-form">
 <div class="duco-field">
@@ -52,7 +80,44 @@ CF7;
  * @return string
  */
 function duco_enquiry_mail_body() {
-	return "From: [your-name] <[your-email]>\n\n[your-message]\n\n-- \nSent from the get in touch form on [_site_title] ([_site_url])";
+	return "Van: [your-name] <[your-email]>\n\n[your-message]\n\n-- \nVerstuurd via het contactformulier op [_site_title] ([_site_url])";
+}
+
+/**
+ * Mail settings for the theme's form (Dutch).
+ *
+ * @return array
+ */
+function duco_enquiry_mail() {
+	return array(
+		'subject'            => 'Trouwaanvraag van [your-name]',
+		'recipient'          => '[_site_admin_email]',
+		'body'               => duco_enquiry_mail_body(),
+		'additional_headers' => 'Reply-To: [your-email]',
+	);
+}
+
+/**
+ * Form messages (Dutch). Covers every message the form's fields can trigger.
+ *
+ * @return array
+ */
+function duco_enquiry_messages() {
+	$failed = 'Er ging iets mis bij het versturen. Probeer het later nog eens.';
+	return array(
+		'mail_sent_ok'      => 'Dank je wel. Ik lees elk bericht zelf en reageer binnen een paar dagen.',
+		'mail_sent_ng'      => $failed,
+		'spam'              => $failed,
+		'validation_error'  => 'Er ontbreekt nog iets. Kijk even naar de gemarkeerde velden.',
+		'accept_terms'      => 'Vink dit even aan om verder te gaan.',
+		'invalid_required'  => 'Dit heb ik nodig om te kunnen antwoorden.',
+		'invalid_too_long'  => 'Dit is net iets te lang.',
+		'invalid_too_short' => 'Een zin of twee over de dag, graag.',
+		'invalid_email'     => 'Ik heb een e-mailadres nodig om te kunnen antwoorden.',
+		'invalid_url'       => 'Dit lijkt geen geldig webadres.',
+		'invalid_tel'       => 'Dit lijkt geen geldig telefoonnummer.',
+		'invalid_date'      => 'Dit lijkt geen geldige datum.',
+	);
 }
 
 /**
@@ -96,8 +161,9 @@ CF7;
 }
 
 /**
- * Bring a form the theme created with the first release up to the current
- * fields, but only if nobody has edited it since. Edited forms are left alone.
+ * Bring a form the theme created with an earlier, English release up to the
+ * current Dutch fields, mail and messages, but only if nobody has edited its
+ * fields since. Edited forms are left alone.
  *
  * @param int $id CF7 form ID.
  */
@@ -107,17 +173,19 @@ function duco_upgrade_enquiry_form( $id ) {
 		return;
 	}
 	$props = $form->get_properties();
-	$norm = function ( $text ) {
+	$norm  = function ( $text ) {
 		return trim( str_replace( "\r\n", "\n", (string) $text ) );
 	};
-	if ( $norm( $props['form'] ) !== $norm( duco_enquiry_form_template_v1() ) ) {
+	$known = array( $norm( duco_enquiry_form_template_v1() ), $norm( duco_enquiry_form_template_v2() ) );
+	if ( ! in_array( $norm( $props['form'] ), $known, true ) ) {
 		return;
 	}
-	$props['form'] = duco_enquiry_form_template();
-	if ( isset( $props['mail']['body'] ) && false !== strpos( $props['mail']['body'], '[wedding-date]' ) ) {
-		$props['mail']['body'] = duco_enquiry_mail_body();
-	}
+	$props['form']     = duco_enquiry_form_template();
+	$props['mail']     = array_merge( (array) $props['mail'], duco_enquiry_mail() );
+	$props['messages'] = array_merge( (array) $props['messages'], duco_enquiry_messages() );
 	$form->set_properties( $props );
+	$form->set_title( __( 'Get in touch', 'duco' ) );
+	$form->set_locale( 'nl_NL' );
 	$form->save();
 }
 
@@ -141,36 +209,23 @@ function duco_enquiry_form_id( $create = false ) {
 	}
 
 	$form = WPCF7_ContactForm::get_template(
-		array( 'title' => __( 'Get in touch', 'duco' ) )
+		array(
+			'title'  => __( 'Get in touch', 'duco' ),
+			'locale' => 'nl_NL',
+		)
 	);
 
 	$props         = $form->get_properties();
 	$props['form'] = duco_enquiry_form_template();
-	$props['mail'] = array_merge(
-		(array) $props['mail'],
-		array(
-			'subject'            => 'Wedding enquiry from [your-name]',
-			'recipient'          => '[_site_admin_email]',
-			'body'               => duco_enquiry_mail_body(),
-			'additional_headers' => 'Reply-To: [your-email]',
-		)
-	);
+	$props['mail']             = array_merge( (array) $props['mail'], duco_enquiry_mail() );
 	$props['mail_2']['active'] = false;
-	$props['messages']         = array_merge(
-		(array) $props['messages'],
-		array(
-			'mail_sent_ok'     => 'Thank you. I read every message myself and will reply within a few days.',
-			'validation_error' => 'A few details are missing. Please check the fields marked below.',
-			'invalid_required' => 'This one is needed so I can reply.',
-			'invalid_email'    => 'I need an email address to reply to.',
-			'invalid_too_short' => 'A line or two about the day, please.',
-		)
-	);
+	$props['messages']         = array_merge( (array) $props['messages'], duco_enquiry_messages() );
 	$form->set_properties( $props );
 	$new_id = (int) $form->save();
 
 	if ( $new_id ) {
 		update_option( DUCO_FORM_OPTION, $new_id, false );
+		update_option( DUCO_FORM_OPTION . '_rev', '3', false );
 	}
 	return $new_id;
 }
@@ -181,9 +236,9 @@ add_action(
 	function () {
 		if ( current_user_can( 'manage_options' ) ) {
 			$id = duco_enquiry_form_id( true );
-			if ( $id && get_option( DUCO_FORM_OPTION . '_rev' ) !== '2' ) {
+			if ( $id && get_option( DUCO_FORM_OPTION . '_rev' ) !== '3' ) {
 				duco_upgrade_enquiry_form( $id );
-				update_option( DUCO_FORM_OPTION . '_rev', '2', false );
+				update_option( DUCO_FORM_OPTION . '_rev', '3', false );
 			}
 		}
 	}

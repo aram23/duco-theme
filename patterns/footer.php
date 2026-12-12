@@ -20,10 +20,10 @@
 	<div class="wp-block-group duco-colophon">
 		<!-- wp:site-title {"level":0,"className":"duco-logo duco-logo--footer"} /-->
 		<!-- wp:paragraph {"className":"duco-label duco-label--soft duco-colophon__discipline"} -->
-		<p class="duco-label duco-label--soft duco-colophon__discipline">Wedding photography</p>
+		<p class="duco-label duco-label--soft duco-colophon__discipline">Trouwfotografie</p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph {"className":"duco-label duco-colophon__top"} -->
-		<p class="duco-label duco-colophon__top"><a href="#top">Back to top</a></p>
+		<p class="duco-label duco-colophon__top"><a href="#top">Terug naar boven</a></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

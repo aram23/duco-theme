@@ -18,10 +18,10 @@
 	<!-- wp:group {"className":"duco-index","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"top"}} -->
 	<div class="wp-block-group duco-index">
 		<!-- wp:paragraph {"className":"duco-label"} -->
-		<p class="duco-label">03 / About</p>
+		<p class="duco-label">03 / Over mij</p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph {"className":"duco-label duco-label--soft"} -->
-		<p class="duco-label duco-label--soft">The photographer</p>
+		<p class="duco-label duco-label--soft">De fotograaf</p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
@@ -33,20 +33,20 @@
 		<!-- wp:column {"verticalAlignment":"center","width":"44.8%","className":"duco-profile__photo"} -->
 		<div class="wp-block-column is-vertically-aligned-center duco-profile__photo" style="flex-basis:44.8%">
 			<!-- wp:image {"aspectRatio":"7/5","scale":"cover","sizeSlug":"large","linkDestination":"none"} -->
-			<figure class="wp-block-image size-large"><img src="<?php echo duco_placeholder( 'about.jpg' ); ?>" alt="Placeholder: replace with a photograph of Duco at work" style="aspect-ratio:7/5;object-fit:cover"/></figure>
+			<figure class="wp-block-image size-large"><img src="<?php echo duco_placeholder( 'about.jpg' ); ?>" alt="Tijdelijke afbeelding: vervang door een foto van Duco aan het werk" style="aspect-ratio:7/5;object-fit:cover"/></figure>
 			<!-- /wp:image -->
 		</div>
 		<!-- /wp:column -->
 		<!-- wp:column {"verticalAlignment":"center","width":"43.45%","className":"duco-profile__intro"} -->
 		<div class="wp-block-column is-vertically-aligned-center duco-profile__intro" style="flex-basis:43.45%">
 			<!-- wp:heading {"className":"duco-about__title"} -->
-			<h2 class="wp-block-heading duco-about__title">Hey, I’m Duco.</h2>
+			<h2 class="wp-block-heading duco-about__title">Hé, Duco hier.</h2>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph {"className":"duco-soft","fontSize":"medium"} -->
-			<p class="duco-soft has-medium-font-size">I’m a wedding photographer drawn to what happens when nobody’s posing: the shaky hands before the ceremony, the full-body laughs, the dance floor when it gets messy.</p>
+			<p class="duco-soft has-medium-font-size">Ik ben trouwfotograaf en ik zoek wat er gebeurt als niemand poseert: trillende handen vlak voor de ceremonie, lachen tot je buik pijn doet, de dansvloer als het uit de hand loopt.</p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph {"className":"duco-soft","fontSize":"medium"} -->
-			<p class="duco-soft has-medium-font-size">I work in black and white to keep the focus on how it felt, not just how it looked.</p>
+			<p class="duco-soft has-medium-font-size">Ik werk in zwart-wit, zodat het draait om hoe het voelde, niet alleen om hoe het eruitzag.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->

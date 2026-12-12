@@ -16,12 +16,12 @@ $home = trailingslashit( home_url() );
 <div class="wp-block-group duco-header has-white-color has-black-background-color has-text-color has-background" style="padding-top:0;padding-right:var(--wp--preset--spacing--40);padding-bottom:0;padding-left:var(--wp--preset--spacing--40)">
 	<!-- wp:site-title {"level":0,"className":"duco-logo"} /-->
 	<!-- wp:paragraph {"className":"duco-label duco-header__discipline"} -->
-	<p class="duco-label duco-header__discipline">Independent wedding photography</p>
+	<p class="duco-label duco-header__discipline">Onafhankelijke trouwfotografie</p>
 	<!-- /wp:paragraph -->
-	<!-- wp:navigation {"overlayMenu":"never","className":"duco-nav","ariaLabel":"Main","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"right"}} -->
-		<!-- wp:navigation-link {"label":"Work","url":"<?php echo esc_url( $home . '#work' ); ?>","kind":"custom","isTopLevelLink":true} /-->
-		<!-- wp:navigation-link {"label":"About","url":"<?php echo esc_url( $home . '#about' ); ?>","kind":"custom","isTopLevelLink":true} /-->
-		<!-- wp:navigation-link {"label":"Get in touch","url":"<?php echo esc_url( $home . '#contact' ); ?>","kind":"custom","className":"duco-nav__cta","isTopLevelLink":true} /-->
+	<!-- wp:navigation {"overlayMenu":"never","className":"duco-nav","ariaLabel":"Hoofdmenu","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"right"}} -->
+		<!-- wp:navigation-link {"label":"Werk","url":"<?php echo esc_url( $home . '#work' ); ?>","kind":"custom","isTopLevelLink":true} /-->
+		<!-- wp:navigation-link {"label":"Over mij","url":"<?php echo esc_url( $home . '#about' ); ?>","kind":"custom","isTopLevelLink":true} /-->
+		<!-- wp:navigation-link {"label":"Contact","url":"<?php echo esc_url( $home . '#contact' ); ?>","kind":"custom","className":"duco-nav__cta","isTopLevelLink":true} /-->
 	<!-- /wp:navigation -->
 </div>
 <!-- /wp:group -->
