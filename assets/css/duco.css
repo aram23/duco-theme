@@ -187,6 +187,20 @@ body {
 	white-space: nowrap;
 }
 
+/* One wordmark in header and footer: Inter Bold, uppercase, tight. Locked
+   here so a typeface picked on the Site Title block in the Site Editor (or
+   in a saved header/footer) can't split the two apart. Only the size differs,
+   as in the Figma (33px header, 30px footer). */
+:is(.duco-site-header, .duco-site-footer, .duco-header, .duco-footer) .wp-block-site-title,
+:is(.duco-site-header, .duco-site-footer, .duco-header, .duco-footer) .wp-block-site-title a {
+	font-family: var(--wp--preset--font-family--text) !important;
+	font-weight: 700 !important;
+	font-style: normal !important;
+	line-height: 1 !important;
+	letter-spacing: -0.07em !important;
+	text-transform: uppercase !important;
+}
+
 /* "DUCO." — the full stop is part of the wordmark, not the site title. */
 .duco-logo a::after,
 .duco-logo:not(:has(a))::after {
