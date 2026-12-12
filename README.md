@@ -95,3 +95,24 @@ Work down this list:
 7. **Caching.** Purge any caching plugin or host cache (LiteSpeed, WP Rocket…) and hard-refresh the browser.
 
 A fresh install with those steps matches the screenshots: the photos stay grey placeholders until you replace them.
+
+## Wedding portfolios
+
+Complete weddings live apart from the curated "Uitgelicht werk" gallery, as their own post type (**Portfolio's** in the wp-admin menu).
+
+To add one:
+
+1. **Portfolio's → Portfolio toevoegen.**
+2. **Title:** the couple, e.g. "Anna & Tom".
+3. The page starts with an empty gallery in the Plates style. Click **Uploaden** or **Mediabibliotheek** and add all the photos. Captions work as on the homepage ("Title | Moment"), and every photo opens in the full-screen viewer.
+4. In the sidebar, set the **Omslagfoto** (cover on the overview) and the **Samenvatting** (excerpt), used as the meta line, e.g. "Kasteel Doorwerth · juni 2026".
+5. **Publiceren.**
+
+Where they show up:
+
+- **/portfolio/**: overview of all weddings, newest first, covers uncropped in two masonry columns (`templates/archive-duco_portfolio.html` → `patterns/portfolio-overview.php`).
+- **/portfolio/anna-tom/**: one wedding with its full gallery, followed by the contact form (`templates/single-duco_portfolio.html` → `patterns/portfolio-single.php`).
+- **Homepage**: "03 / Bruiloften" shows the three newest, with a link to all of them (`patterns/portfolios.php`). It stays hidden until the first portfolio is published.
+- **Menu**: "Portfolio" sits between "Werk" and "Over mij".
+
+Permalinks are refreshed automatically the first time the theme version changes. If /portfolio/ gives a 404 anyway, open Settings → Permalinks and click Save.

@@ -226,3 +226,51 @@ msgstr "Onderkant behouden"
 
 msgid "Plates, cropped to even rows"
 msgstr "Platen, bijgesneden tot gelijke rijen"
+
+msgid "Portfolios"
+msgstr "Portfolio’s"
+
+msgid "Portfolio"
+msgstr "Portfolio"
+
+msgid "New portfolio"
+msgstr "Nieuw portfolio"
+
+msgid "Add portfolio"
+msgstr "Portfolio toevoegen"
+
+msgid "Edit portfolio"
+msgstr "Portfolio bewerken"
+
+msgid "View portfolio"
+msgstr "Portfolio bekijken"
+
+msgid "All portfolios"
+msgstr "Alle portfolio’s"
+
+msgid "Search portfolios"
+msgstr "Portfolio’s zoeken"
+
+msgid "No portfolios yet."
+msgstr "Nog geen portfolio’s."
+
+msgid "No portfolios in the trash."
+msgstr "Geen portfolio’s in de prullenbak."
+
+msgid "Cover photo"
+msgstr "Omslagfoto"
+
+msgid "Set cover photo"
+msgstr "Omslagfoto instellen"
+
+msgid "Complete wedding reportages, one per couple."
+msgstr "Volledige trouwreportages, één per stel."
+
+msgid "Newer"
+msgstr "Nieuwer"
+
+msgid "Older"
+msgstr "Ouder"
+
+msgid "No portfolios yet. More soon."
+msgstr "Nog geen portfolio’s. Binnenkort meer."

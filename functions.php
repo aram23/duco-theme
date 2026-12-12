@@ -18,6 +18,7 @@ require_once get_template_directory() . '/inc/plates.php';
 require_once get_template_directory() . '/inc/contact-form.php';
 require_once get_template_directory() . '/inc/bindings.php';
 require_once get_template_directory() . '/inc/overrides-notice.php';
+require_once get_template_directory() . '/inc/portfolios.php';
 
 add_action(
 	'after_setup_theme',

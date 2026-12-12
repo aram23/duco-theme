@@ -19,7 +19,8 @@ $home = trailingslashit( home_url() );
 	<p class="duco-label duco-header__discipline">Onafhankelijke trouwfotografie</p>
 	<!-- /wp:paragraph -->
 	<!-- wp:navigation {"overlayMenu":"never","className":"duco-nav","ariaLabel":"Hoofdmenu","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"right"}} -->
-		<!-- wp:navigation-link {"label":"Werk","url":"<?php echo esc_url( $home . '#work' ); ?>","kind":"custom","isTopLevelLink":true} /-->
+		<!-- wp:navigation-link {"label":"Werk","className":"duco-nav__work","url":"<?php echo esc_url( $home . '#work' ); ?>","kind":"custom","isTopLevelLink":true} /-->
+		<!-- wp:navigation-link {"label":"Portfolio","url":"<?php echo esc_url( duco_portfolio_url() ); ?>","kind":"custom","isTopLevelLink":true} /-->
 		<!-- wp:navigation-link {"label":"Over mij","url":"<?php echo esc_url( $home . '#about' ); ?>","kind":"custom","isTopLevelLink":true} /-->
 		<!-- wp:navigation-link {"label":"Contact","url":"<?php echo esc_url( $home . '#contact' ); ?>","kind":"custom","className":"duco-nav__cta","isTopLevelLink":true} /-->
 	<!-- /wp:navigation -->
