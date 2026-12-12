@@ -4,7 +4,10 @@
  *
  * A core Gallery block with the "Plates" style is re-rendered on the front end
  * as the Selected work spread: photos sit in rows of two, alternating wide +
- * narrow and narrow + wide, each with a numbered caption ("01 /  Title") and
+ * narrow and narrow + wide. "Plates" shows every photo whole, at its own
+ * proportions; "Plates, cropped to even rows" crops them to the Figma row
+ * heights (the Image block's Keep top/centre/bottom style picks the crop).
+ * Each photo gets a numbered caption ("01 /  Title") and
  * an optional moment on the right. Write the caption as "Title | Moment".
  *
  * Duco edits it as a normal gallery: add, remove, reorder, caption, alt text.
@@ -28,7 +31,9 @@ add_filter( 'render_block_core/gallery', 'duco_render_plates', 10, 2 );
  */
 function duco_render_plates( $html, $block ) {
 	$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
-	if ( false === strpos( ' ' . $class . ' ', ' is-style-duco-plates ' ) ) {
+	$padded  = ' ' . $class . ' ';
+	$cropped = false !== strpos( $padded, ' is-style-duco-plates-cropped ' );
+	if ( ! $cropped && false === strpos( $padded, ' is-style-duco-plates ' ) ) {
 		return $html;
 	}
 
@@ -91,6 +96,9 @@ function duco_render_plates( $html, $block ) {
 	}
 
 	$classes = array( 'duco-plates', 'is-style-duco-plates' );
+	if ( $cropped ) {
+		$classes[] = 'duco-plates--cropped';
+	}
 	if ( ! empty( $block['attrs']['align'] ) ) {
 		$classes[] = 'align' . sanitize_html_class( $block['attrs']['align'] );
 	}

@@ -223,3 +223,6 @@ msgstr "Midden behouden"
 
 msgid "Keep bottom"
 msgstr "Onderkant behouden"
+
+msgid "Plates, cropped to even rows"
+msgstr "Platen, bijgesneden tot gelijke rijen"

@@ -49,7 +49,7 @@ Tokens live in `theme.json`, component CSS in `assets/css/duco.css`. Fluid sizes
 Duco edits it as a normal core Gallery block: add, remove, reorder, caption, alt text. With the **Plates** style selected, the front end re-renders it as the Figma spread:
 
 - photos go in rows of two: wide + narrow, then narrow + wide, then repeat (a last odd photo runs full width)
-- odd rows are taller (445/1312 of the width), even rows shorter (382/1312); photos are cropped to fill
+- every photo is shown whole, at its own proportions, aligned to the top of its row. Choose the **Plates, cropped to even rows** style instead to crop them to the Figma row heights (odd rows 445/1312 of the width, even rows 382/1312)
 - each caption gets a frame number (`01 /`, `02 /`…)
 - write captions as **`Title | Moment`**: "The confetti rush | The ceremony" sets the title next to the number and the moment small on the right
 - clicking a photo opens the full-screen viewer (swipe, arrow keys, Prev/Next, Esc)
@@ -62,7 +62,7 @@ The "04 frames / Monochrome" label above the gallery is plain text in the patter
 The front page template inserts its four sections as one multi-block pattern (`patterns/front-page.php`), so in the Site Editor they are normal blocks: the hero is a Cover block, the gallery a Gallery block, the About photo an Image block. (A single-block pattern would be shown locked, with only text and image swaps.)
 
 
-Gallery photos and the About photo are cropped to fixed shapes. By default the crop keeps the centre of the photo. To keep the top or bottom instead (say, so heads aren't cut off), select the image in **Appearance → Editor → Templates → Front Page** and pick **Keep top**, **Keep centre** or **Keep bottom** under **Styles** in the right sidebar. The hero photo uses the Cover block's **Focal point** picker instead, which can be set anywhere.
+With the cropped gallery style, gallery photos are cropped to fixed shapes, and the About photo always is. By default the crop keeps the centre of the photo. To keep the top or bottom instead (say, so heads aren't cut off), select the image in **Appearance → Editor → Templates → Front Page** and pick **Keep top**, **Keep centre** or **Keep bottom** under **Styles** in the right sidebar. The hero photo uses the Cover block's **Focal point** picker instead, which can be set anywhere.
 
 In the editor the gallery shows as a plain two-column grid.
 

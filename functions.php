@@ -93,6 +93,13 @@ add_action(
 				'label' => __( 'Plates (offset two columns)', 'duco' ),
 			)
 		);
+		register_block_style(
+			'core/gallery',
+			array(
+				'name'  => 'duco-plates-cropped',
+				'label' => __( 'Plates, cropped to even rows', 'duco' ),
+			)
+		);
 		// Crop choice for photos cropped to a fixed shape (gallery, About).
 		foreach (
 			array(

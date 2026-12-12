@@ -340,10 +340,15 @@ body {
 .duco-plate img {
 	display: block;
 	width: 100%;
-	height: var(--duco-row-h) !important;
-	object-fit: cover;
+	height: auto !important;
 	background: #d6d6d1;
 	transition: filter 0.35s;
+}
+
+/* "Plates, cropped to even rows": every photo in a row gets the Figma row height. */
+.duco-plates--cropped .duco-plate img {
+	height: var(--duco-row-h) !important;
+	object-fit: cover;
 }
 
 .duco-plate__open {
@@ -419,14 +424,16 @@ body {
 }
 
 /* Editor: the Plates gallery shows as a simple two-column grid while editing. */
-.editor-styles-wrapper .wp-block-gallery.is-style-duco-plates {
+.editor-styles-wrapper .wp-block-gallery.is-style-duco-plates,
+.editor-styles-wrapper .wp-block-gallery.is-style-duco-plates-cropped {
 	display: grid;
 	grid-template-columns: minmax(0, 800fr) minmax(0, 488fr);
 	gap: 24px;
 	align-items: start;
 }
 
-.editor-styles-wrapper .wp-block-gallery.is-style-duco-plates > .wp-block-image {
+.editor-styles-wrapper .wp-block-gallery.is-style-duco-plates > .wp-block-image,
+.editor-styles-wrapper .wp-block-gallery.is-style-duco-plates-cropped > .wp-block-image {
 	width: 100% !important;
 }
 
@@ -864,7 +871,7 @@ dialog.duco-lb::backdrop {
 		grid-template-columns: minmax(0, 1fr) !important;
 	}
 
-	.duco-plate img {
+	.duco-plates--cropped .duco-plate img {
 		height: auto !important;
 		aspect-ratio: 350 / 284;
 	}
