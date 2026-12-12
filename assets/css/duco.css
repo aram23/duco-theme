@@ -443,7 +443,7 @@ body {
 	--duco-gap: clamp(24px, 20.3px + 0.95vw, 34px);
 }
 
-/* Teaser follows the gallery on the same paper: a hairline marks the break. */
+/* If the section follows the gallery on the same paper, a hairline marks the break. */
 .duco-work + .duco-portfolios {
 	box-shadow: inset 0 1px 0 var(--wp--custom--tone--rule);
 }
@@ -570,6 +570,116 @@ body {
 	display: inline-block;
 	padding: 14px 17px;
 	text-decoration: none;
+}
+
+/* Homepage slider: one sideways row of covers at a shared height, each at
+   its own width, so nothing is cropped. Native scroll and snap; duco.js adds
+   the Vorige/Volgende buttons and the counter. The row runs into the right
+   gutter to show there is more. */
+.duco-slider {
+	/* 60vw keeps a 3:2 landscape cover inside a phone screen. */
+	--duco-slide-h: min(clamp(280px, 180px + 19vw, 460px), 60vw);
+	margin: 0;
+}
+
+.duco-slider .duco-cards {
+	display: flex;
+	align-items: flex-end; /* captions line up even under a shorter panorama */
+	gap: 24px;
+	max-width: none;
+	margin: 0 calc(-1 * var(--wp--preset--spacing--40)) 0 0;
+	padding: 0 var(--wp--preset--spacing--40) 0 0;
+	list-style: none;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: 0;
+	scrollbar-width: none;
+	position: relative;
+}
+
+.duco-slider .duco-cards::-webkit-scrollbar {
+	display: none;
+}
+
+.duco-slider .duco-cards:focus-visible {
+	outline: 2px solid var(--duco-ink);
+	outline-offset: 6px;
+}
+
+.duco-slider .duco-cards > li {
+	flex: 0 0 auto;
+	width: min-content;
+	scroll-snap-align: start;
+}
+
+/* Shared height; a very wide panorama is capped by width instead and sits a
+   little lower, rather than being cropped or letterboxed. */
+.duco-slider .duco-card__photo img {
+	width: auto;
+	height: auto !important;
+	max-width: 90vw;
+	max-height: var(--duco-slide-h);
+}
+
+.duco-slider__foot {
+	margin-top: clamp(28px, 22.3px + 1.43vw, 42px);
+	gap: 16px 24px;
+}
+
+.duco-slider__nav {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.duco-slider__nav[hidden] {
+	display: none;
+}
+
+.duco-slider__nav .duco-frame {
+	margin-right: 10px;
+}
+
+.duco-slider__btn {
+	all: unset;
+	box-sizing: border-box;
+	cursor: pointer;
+	min-height: 44px;
+	padding: 0 17px;
+	display: inline-grid;
+	place-items: center;
+	border: 1px solid var(--duco-ink);
+	color: var(--duco-ink);
+	font-family: var(--duco-mono);
+	font-weight: 500;
+	font-size: 11px;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+@media (hover: hover) {
+	.duco-slider__btn:hover:not(:disabled) {
+		background-color: var(--duco-ink);
+		color: var(--duco-white);
+	}
+}
+
+.duco-slider__btn:focus-visible {
+	outline: 2px solid var(--duco-ink);
+	outline-offset: 3px;
+}
+
+.duco-slider__btn:disabled {
+	cursor: default;
+	opacity: 0.3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.duco-slider .duco-cards {
+		scroll-behavior: smooth;
+	}
 }
 
 .duco-portfolio__title {
@@ -1028,6 +1138,16 @@ dialog.duco-lb::backdrop {
 }
 
 @media (max-width: 700px) {
+	/* Controls sit right under the row, the overview link below them. */
+	.duco-slider__nav {
+		order: -1;
+		width: 100%;
+	}
+
+	.duco-slider__nav .duco-frame {
+		margin-right: auto;
+	}
+
 	.duco-portfolio-grid .duco-cards {
 		--duco-cols: 1;
 		columns: 1;

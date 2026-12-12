@@ -50,14 +50,17 @@ add_action(
 			'duco',
 			'ducoL10n',
 			array(
-				'viewer'    => __( 'Photo viewer', 'duco' ),
-				'close'     => __( 'Close', 'duco' ),
-				'prev'      => __( 'Prev', 'duco' ),
-				'next'      => __( 'Next', 'duco' ),
-				'prevPhoto' => __( 'Previous photo', 'duco' ),
-				'nextPhoto' => __( 'Next photo', 'duco' ),
-				'viewLarge' => __( 'View larger:', 'duco' ),
-				'photo'     => __( 'photo', 'duco' ),
+				'viewer'      => __( 'Photo viewer', 'duco' ),
+				'close'       => __( 'Close', 'duco' ),
+				'prev'        => __( 'Prev', 'duco' ),
+				'next'        => __( 'Next', 'duco' ),
+				'prevPhoto'   => __( 'Previous photo', 'duco' ),
+				'nextPhoto'   => __( 'Next photo', 'duco' ),
+				'viewLarge'   => __( 'View larger:', 'duco' ),
+				'photo'       => __( 'photo', 'duco' ),
+				'prevWedding' => __( 'Previous wedding', 'duco' ),
+				'nextWedding' => __( 'Next wedding', 'duco' ),
+				'weddings'    => __( 'Weddings', 'duco' ),
 			)
 		);
 	}
@@ -90,15 +93,15 @@ add_action(
 		register_block_style(
 			'core/gallery',
 			array(
-				'name'  => 'duco-plates',
-				'label' => __( 'Plates (offset two columns)', 'duco' ),
+				'name'        => 'duco-plates',
+				'label'       => __( 'Plates (offset two columns)', 'duco' ),
 			)
 		);
 		register_block_style(
 			'core/gallery',
 			array(
-				'name'  => 'duco-plates-cropped',
-				'label' => __( 'Plates, cropped to even rows', 'duco' ),
+				'name'        => 'duco-plates-cropped',
+				'label'       => __( 'Plates, cropped to even rows', 'duco' ),
 			)
 		);
 		// Crop choice for photos cropped to a fixed shape (gallery, About).
@@ -112,16 +115,16 @@ add_action(
 			register_block_style(
 				'core/image',
 				array(
-					'name'  => $duco_style,
-					'label' => $duco_label,
+					'name'        => $duco_style,
+					'label'       => $duco_label,
 				)
 			);
 		}
 		register_block_style(
 			'core/button',
 			array(
-				'name'  => 'duco-fill',
-				'label' => __( 'Filled', 'duco' ),
+				'name'        => 'duco-fill',
+				'label'       => __( 'Filled', 'duco' ),
 			)
 		);
 		register_block_pattern_category(
