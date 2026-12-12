@@ -16,11 +16,11 @@ $home = trailingslashit( home_url() );
 <div class="wp-block-group duco-footer has-black-background-color has-background has-link-color has-small-font-size" style="padding-top:28px;padding-right:var(--wp--preset--spacing--40);padding-bottom:36px;padding-left:var(--wp--preset--spacing--40)">
 	<!-- wp:group {"style":{"spacing":{"blockGap":"12px 32px"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 	<div class="wp-block-group">
-		<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"duco/year","args":{"format":"© %s Duco Photography"}}}}} -->
-		<p>© Duco Photography</p>
+		<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"duco/year","args":{"format":"© %s Duco Fotografie"}}}}} -->
+		<p>© Duco Fotografie</p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph -->
-		<p><a href="<?php echo esc_url( $home . '#contact' ); ?>">Get in touch</a></p>
+		<p><a href="<?php echo esc_url( $home . '#contact' ); ?>">Neem contact op</a></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

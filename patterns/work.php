@@ -15,10 +15,10 @@
  */
 
 $duco_plates = array(
-	array( 'plate-01.jpg', 'Second line, straight out of the ceremony' ),
-	array( 'plate-02.jpg', 'Leaf shadow on brick, before dinner' ),
-	array( 'plate-03.jpg', 'Vows, from the aisle' ),
-	array( 'plate-04.jpg', 'The walk out' ),
+	array( 'plate-01.jpg', 'De stoet, meteen na de ceremonie' ),
+	array( 'plate-02.jpg', 'Bladschaduw op baksteen, vlak voor het diner' ),
+	array( 'plate-03.jpg', 'De geloften, vanaf het middenpad' ),
+	array( 'plate-04.jpg', 'Samen naar buiten' ),
 );
 ?>
 <!-- wp:group {"tagName":"section","anchor":"work","align":"full","className":"duco-band duco-work","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
@@ -26,10 +26,10 @@ $duco_plates = array(
 	<!-- wp:group {"className":"duco-work__head","style":{"spacing":{"blockGap":"16px 40px","margin":{"bottom":"clamp(32px, 5vw, 64px)"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
 	<div class="wp-block-group duco-work__head" style="margin-bottom:clamp(32px, 5vw, 64px)">
 		<!-- wp:heading -->
-		<h2 class="wp-block-heading">Recent weddings</h2>
+		<h2 class="wp-block-heading">Recente bruiloften</h2>
 		<!-- /wp:heading -->
 		<!-- wp:paragraph {"className":"duco-soft"} -->
-		<p class="duco-soft">A handful of frames from past days. Select one to see it full screen.</p>
+		<p class="duco-soft">Een handvol beelden van eerdere trouwdagen. Klik op een foto om hem schermvullend te zien.</p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
@@ -37,7 +37,7 @@ $duco_plates = array(
 	<figure class="wp-block-gallery has-nested-images columns-default is-style-duco-plates">
 	<?php foreach ( $duco_plates as $plate ) : ?>
 		<!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->
-		<figure class="wp-block-image size-large"><img src="<?php echo duco_placeholder( $plate[0] ); ?>" alt="Placeholder for one of Duco's wedding photographs"/><figcaption class="wp-element-caption"><?php echo esc_html( $plate[1] ); ?></figcaption></figure>
+		<figure class="wp-block-image size-large"><img src="<?php echo duco_placeholder( $plate[0] ); ?>" alt="Tijdelijke afbeelding voor een van Duco's trouwfoto's"/><figcaption class="wp-element-caption"><?php echo esc_html( $plate[1] ); ?></figcaption></figure>
 		<!-- /wp:image -->
 	<?php endforeach; ?>
 	</figure>
