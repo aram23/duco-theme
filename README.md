@@ -64,3 +64,17 @@ Without CF7, logged-in admins see a note in the form slot and visitors see nothi
 - **All images** in `assets/images` are neutral grey placeholders labelled as such, cut to the Figma frame proportions. Replace the hero, the four gallery photos and the About portrait with Duco's own photographs, with real alt text.
 - **Gallery captions** are the sample captions from the Figma file.
 - **About copy** is the copy from the Figma file. Check it with Duco.
+
+## The site doesn't look like the preview
+
+Work down this list:
+
+1. **Is the right copy active?** Appearance → Themes should show **Duco 0.2.1** (or later) as active. If an older copy of the theme is also installed (for example a `duco` folder next to `duco-theme`), delete the old one so there is only one "Duco".
+2. **Is the code up to date?** With cPanel Git Version Control, a clone doesn't follow `main` on its own: open the repository under Manage → Pull or Deploy and click **Update from Remote** after every merge.
+3. **Saved Site Editor changes.** If the front page template or the header/footer were ever saved in the Site Editor, WordPress shows that saved copy instead of the theme's files, so later theme updates don't appear. The theme shows a yellow notice on the Dashboard and Themes screens when that's the case. Fix: Appearance → Editor → Templates (and Patterns → Template parts), open Front Page, Header and Footer, ⋮ → **Reset**.
+4. **Contact Form 7** must be installed and active, otherwise the form slot is empty.
+5. **Site title** (Settings → General) should be just "Duco". The wordmark adds the full stop.
+6. **WordPress 6.6 or newer.** Older versions can't read this theme's `theme.json` and fall back to default fonts and colours.
+7. **Caching.** Purge any caching plugin or host cache (LiteSpeed, WP Rocket…) and hard-refresh the browser.
+
+A fresh install with those steps matches the screenshots: the photos stay grey placeholders until you replace them.
