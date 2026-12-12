@@ -274,3 +274,12 @@ msgstr "Ouder"
 
 msgid "No portfolios yet. More soon."
 msgstr "Nog geen portfolio’s. Binnenkort meer."
+
+msgid "Previous wedding"
+msgstr "Vorige bruiloft"
+
+msgid "Next wedding"
+msgstr "Volgende bruiloft"
+
+msgid "Weddings"
+msgstr "Bruiloften"

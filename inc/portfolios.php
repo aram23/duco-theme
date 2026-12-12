@@ -8,7 +8,7 @@
  *
  * Overview: /portfolio/ (templates/archive-duco_portfolio.html)
  * Single:   /portfolio/<name>/ (templates/single-duco_portfolio.html)
- * Homepage teaser: patterns/portfolios.php, hidden while there are none.
+ * Homepage slider: patterns/portfolios.php, hidden while there are none.
  *
  * @package Duco
  */
@@ -93,12 +93,13 @@ function duco_portfolio_url() {
 	return $url ? $url : home_url( '/portfolio/' );
 }
 
-// The homepage teaser disappears until the first portfolio is published.
+// The homepage slider disappears until the first portfolio is published.
+// The overview page keeps showing, with its own "no portfolios yet" line.
 add_filter(
 	'render_block_core/group',
 	function ( $html, $block ) {
 		$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
-		if ( false === strpos( ' ' . $class . ' ', ' duco-portfolios ' ) ) {
+		if ( false === strpos( ' ' . $class . ' ', ' duco-portfolios ' ) || false !== strpos( ' ' . $class . ' ', ' duco-portfolios--all ' ) ) {
 			return $html;
 		}
 		$count = wp_count_posts( DUCO_PORTFOLIO );
@@ -109,13 +110,20 @@ add_filter(
 );
 
 /**
- * Block markup for a grid of portfolio cards.
+ * Block markup for a grid (or slider) of portfolio cards.
  *
- * @param int  $per_page Number of portfolios.
- * @param bool $inherit  Follow the page's own query (overview with pagination).
+ * @param int    $per_page Number of portfolios.
+ * @param bool   $inherit  Follow the page's own query (overview with pagination).
+ * @param string $variant  'grid' or 'slider' (one sideways row, see duco.js).
  * @return string
  */
-function duco_portfolio_cards( $per_page, $inherit ) {
+function duco_portfolio_cards( $per_page, $inherit, $variant = 'grid' ) {
+	if ( 'slider' === $variant ) {
+		$class = 'duco-slider';
+	} else {
+		$class = 'duco-portfolio-grid duco-portfolio-grid--' . ( $inherit ? '2' : '3' );
+	}
+
 	$query = wp_json_encode(
 		array(
 			'queryId'   => $inherit ? 21 : 22,
@@ -128,12 +136,12 @@ function duco_portfolio_cards( $per_page, $inherit ) {
 				'orderBy'  => 'date',
 				'inherit'  => (bool) $inherit,
 			),
-			'className' => 'duco-portfolio-grid duco-portfolio-grid--' . ( $inherit ? '2' : '3' ),
+			'className' => $class,
 		)
 	);
 
 	$html  = '<!-- wp:query ' . $query . ' -->';
-	$html .= '<div class="wp-block-query duco-portfolio-grid duco-portfolio-grid--' . ( $inherit ? '2' : '3' ) . '">';
+	$html .= '<div class="wp-block-query ' . esc_attr( $class ) . '">';
 	$html .= '<!-- wp:post-template {"className":"duco-cards"} -->';
 	$html .= '<!-- wp:group {"className":"duco-card","layout":{"type":"default"}} --><div class="wp-block-group duco-card">';
 	$html .= '<!-- wp:post-featured-image {"isLink":true,"sizeSlug":"large","className":"duco-card__photo"} /-->';

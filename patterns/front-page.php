@@ -3,7 +3,7 @@
  * Title: Front page sections
  * Slug: duco/front-page
  * Inserter: no
- * Description: Hero, Selected work, About and Get in touch, in one go.
+ * Description: Hero, Selected work, About, Weddings and Get in touch, in one go.
  *
  * The front page template inserts this one pattern instead of the four
  * sections separately. A pattern with a single top-level block is shown in
@@ -14,6 +14,6 @@
  * @package Duco
  */
 
-foreach ( array( 'hero', 'work', 'portfolios', 'about', 'contact' ) as $duco_section ) {
+foreach ( array( 'hero', 'work', 'about', 'portfolios', 'contact' ) as $duco_section ) {
 	include __DIR__ . '/' . $duco_section . '.php';
 }

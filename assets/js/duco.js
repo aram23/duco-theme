@@ -1,5 +1,5 @@
 /**
- * Duco front end: current-section nav, Plates lightbox.
+ * Duco front end: current-section nav, Plates lightbox, portfolio slider.
  * No dependencies. Everything degrades to a plain page without JS.
  */
 ( () => {
@@ -13,6 +13,9 @@
 			nextPhoto: 'Volgende foto',
 			viewLarge: 'Groter bekijken:',
 			photo: 'foto',
+			prevWedding: 'Vorige bruiloft',
+			nextWedding: 'Volgende bruiloft',
+			weddings: 'Bruiloften',
 		},
 		window.ducoL10n || {}
 	);
@@ -153,5 +156,75 @@
 			clearTimeout( st );
 			st = setTimeout( () => label( Math.round( strip.scrollLeft / strip.clientWidth ) ), 80 );
 		} );
+	} );
+	/* Portfolio slider: the row scrolls natively (touch, trackpad, keys);
+	   these buttons step one wedding at a time. No autoplay. */
+	document.querySelectorAll( '.duco-slider' ).forEach( ( slider ) => {
+		const track = slider.querySelector( '.duco-cards' );
+		const slides = track ? [ ...track.children ] : [];
+		if ( ! slides.length ) return;
+		const section = slider.closest( 'section' );
+		const heading = section && section.querySelector( 'h2' );
+		track.id = track.id || 'duco-slider-' + Math.random().toString( 36 ).slice( 2, 8 );
+		track.tabIndex = 0;
+		track.setAttribute( 'aria-label', heading ? heading.textContent.trim() : t.weddings );
+
+		const pad = ( n ) => String( n ).padStart( 2, '0' );
+		const nav = document.createElement( 'div' );
+		nav.className = 'duco-slider__nav';
+		nav.innerHTML = `
+			<span class="duco-frame" aria-hidden="true"></span>
+			<button class="duco-slider__btn" type="button" data-prev aria-controls="${ track.id }" aria-label="${ esc( t.prevWedding ) }">${ esc( t.prev ) }</button>
+			<button class="duco-slider__btn" type="button" data-next aria-controls="${ track.id }" aria-label="${ esc( t.nextWedding ) }">${ esc( t.next ) }</button>`;
+		const foot = section && section.querySelector( '.duco-slider__foot' );
+		( foot || slider ).appendChild( nav );
+		const count = nav.querySelector( '.duco-frame' );
+		const prev = nav.querySelector( '[data-prev]' );
+		const next = nav.querySelector( '[data-next]' );
+
+		const max = () => track.scrollWidth - track.clientWidth;
+		const current = () => {
+			const x = track.scrollLeft;
+			let i = 0;
+			slides.forEach( ( s, k ) => {
+				if ( s.offsetLeft <= x + 2 ) i = k;
+			} );
+			return x >= max() - 2 ? slides.length - 1 : i;
+		};
+		const update = () => {
+			const fits = max() <= 2;
+			nav.hidden = fits;
+			count.textContent = `${ pad( current() + 1 ) } / ${ pad( slides.length ) }`;
+			prev.disabled = track.scrollLeft <= 2;
+			next.disabled = track.scrollLeft >= max() - 2;
+		};
+		const step = ( dir ) => {
+			const x = track.scrollLeft;
+			const target = dir > 0
+				? slides.find( ( s ) => s.offsetLeft > x + 2 )
+				: [ ...slides ].reverse().find( ( s ) => s.offsetLeft < x - 2 );
+			track.scrollTo( {
+				left: target ? Math.min( target.offsetLeft, max() ) : ( dir > 0 ? max() : 0 ),
+				behavior: reduceMotion() ? 'auto' : 'smooth',
+			} );
+		};
+
+		prev.addEventListener( 'click', () => step( -1 ) );
+		next.addEventListener( 'click', () => step( 1 ) );
+		track.addEventListener( 'keydown', ( e ) => {
+			if ( e.target !== track ) return;
+			if ( e.key === 'ArrowRight' || e.key === 'ArrowLeft' ) {
+				e.preventDefault();
+				step( e.key === 'ArrowRight' ? 1 : -1 );
+			}
+		} );
+		let raf;
+		track.addEventListener( 'scroll', () => {
+			cancelAnimationFrame( raf );
+			raf = requestAnimationFrame( update );
+		}, { passive: true } );
+		if ( 'ResizeObserver' in window ) new ResizeObserver( update ).observe( track );
+		track.querySelectorAll( 'img' ).forEach( ( img ) => img.addEventListener( 'load', update ) );
+		update();
 	} );
 } )();
