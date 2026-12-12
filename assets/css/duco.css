@@ -437,6 +437,163 @@ body {
 	width: 100% !important;
 }
 
+/* ---------- Portfolios (teaser, overview, single) ---------- */
+
+.duco-portfolios {
+	--duco-gap: clamp(24px, 20.3px + 0.95vw, 34px);
+}
+
+/* Teaser follows the gallery on the same paper: a hairline marks the break. */
+.duco-work + .duco-portfolios {
+	box-shadow: inset 0 1px 0 var(--wp--custom--tone--rule);
+}
+
+.duco-portfolio-grid .duco-cards {
+	display: grid;
+	grid-template-columns: repeat(var(--duco-cols, 3), minmax(0, 1fr));
+	gap: clamp(32px, 26.3px + 1.43vw, 42px) 24px;
+	align-items: start;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Overview: masonry columns, so uncropped covers of mixed shapes don't leave gaps. */
+.duco-portfolio-grid--2 .duco-cards {
+	display: block;
+	columns: 2;
+	column-gap: 24px;
+}
+
+.duco-portfolio-grid--2 .duco-cards > li {
+	break-inside: avoid;
+	margin-bottom: clamp(32px, 26.3px + 1.43vw, 42px);
+}
+
+.duco-cards > li {
+	margin: 0;
+}
+
+.duco-card > * {
+	margin: 0;
+}
+
+.duco-card__photo {
+	margin: 0 0 13px;
+}
+
+/* Covers are shown whole, at their own proportions. */
+.duco-card__photo img {
+	display: block;
+	width: 100%;
+	height: auto !important;
+	object-fit: contain !important; /* the block sets cover inline */
+	background: #d6d6d1;
+	transition: filter 0.35s;
+}
+
+.duco-card__photo a:hover img {
+	filter: contrast(1.12);
+}
+
+.duco-card__meta {
+	gap: 4px 16px;
+	align-items: baseline;
+}
+
+.duco-card__meta > * {
+	margin: 0;
+}
+
+.duco-card__title,
+.duco-card__title a {
+	font-family: var(--wp--preset--font-family--text);
+	font-weight: 400;
+	font-size: 18px;
+	line-height: 1.23;
+	letter-spacing: -0.02em;
+	text-transform: none;
+	color: var(--duco-ink);
+	text-decoration: none;
+}
+
+.duco-card__title a:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.duco-card__where p,
+.duco-portfolio__where p {
+	margin: 0;
+}
+
+.duco-card__where {
+	font-family: var(--duco-mono);
+	font-weight: 500;
+	font-size: 10px;
+	line-height: 1.3;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--wp--custom--tone--muted);
+}
+
+.duco-portfolios__more .wp-block-button__link,
+.duco-pager a {
+	color: var(--duco-ink);
+	border: 1px solid var(--duco-ink);
+}
+
+.duco-portfolios__more .wp-block-button__link:hover {
+	background-color: var(--duco-ink);
+	border-color: var(--duco-ink);
+	color: var(--duco-white);
+}
+
+.duco-portfolios__more .wp-block-button__link::after {
+	content: "";
+	width: 1.15em;
+	height: 1.15em;
+	background-color: currentColor;
+	-webkit-mask: var(--duco-arrow-ne) center / contain no-repeat;
+	mask: var(--duco-arrow-ne) center / contain no-repeat;
+}
+
+.duco-pager {
+	margin-top: 42px;
+	font-family: var(--duco-mono);
+	font-size: 11px;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.duco-pager a {
+	display: inline-block;
+	padding: 14px 17px;
+	text-decoration: none;
+}
+
+.duco-portfolio__title {
+	line-height: 0.82;
+	margin: 0;
+}
+
+.duco-back a {
+	text-decoration: none;
+}
+
+.duco-back a:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.duco-portfolio__content > * {
+	margin-block: 0;
+}
+
+.duco-portfolio__content > * + * {
+	margin-block-start: 34px;
+}
+
 /* ---------- About ---------- */
 
 .duco-about {
@@ -839,6 +996,10 @@ dialog.duco-lb::backdrop {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
+	.duco-portfolio-grid--3 .duco-cards {
+		--duco-cols: 2;
+	}
+
 	.duco-header__discipline,
 	.duco-colophon__discipline {
 		display: none;
@@ -867,6 +1028,11 @@ dialog.duco-lb::backdrop {
 }
 
 @media (max-width: 700px) {
+	.duco-portfolio-grid .duco-cards {
+		--duco-cols: 1;
+		columns: 1;
+	}
+
 	.duco-plates__row {
 		grid-template-columns: minmax(0, 1fr) !important;
 	}

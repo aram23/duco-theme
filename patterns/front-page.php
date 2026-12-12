@@ -14,6 +14,6 @@
  * @package Duco
  */
 
-foreach ( array( 'hero', 'work', 'about', 'contact' ) as $duco_section ) {
+foreach ( array( 'hero', 'work', 'portfolios', 'about', 'contact' ) as $duco_section ) {
 	include __DIR__ . '/' . $duco_section . '.php';
 }

@@ -18,7 +18,7 @@
 	<!-- wp:group {"className":"duco-index","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"top"}} -->
 	<div class="wp-block-group duco-index">
 		<!-- wp:paragraph {"className":"duco-label"} -->
-		<p class="duco-label">03 / Over mij</p>
+		<p class="duco-label">04 / Over mij</p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph {"className":"duco-label duco-label--soft"} -->
 		<p class="duco-label duco-label--soft">De fotograaf</p>
