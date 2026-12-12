@@ -66,6 +66,15 @@ With the cropped gallery style, gallery photos are cropped to fixed shapes, and 
 
 In the editor the gallery shows as a plain three-column grid.
 
+## Footer: contact details and footer menu
+
+Above the colophon the footer has two columns (`patterns/footer-info.php`):
+
+- **Contact**: name, address, email, phone and **KvK number**. These are placeholders ("Straatnaam 00", "KvK 00000000"): replace them in **Appearance → Editor → Patterns → Template parts → Footer**.
+- **Informatie**: a small menu with **Privacybeleid** (the page set under **Settings → Privacy**) and **Algemene voorwaarden** (the page with the slug `algemene-voorwaarden`; the theme creates it once as a draft). Both pages must be **published** for the links to work.
+
+Footers saved in the Site Editor before this existed get the two columns added automatically (`inc/footer.php`).
+
 ## Contact form
 
 `[duco_enquiry_form]` renders the theme's CF7 form: Naam, E-mail, Bericht and a "Verstuur bericht" button. Edit fields, recipient (defaults to the site admin email) and messages under **Contact → Contactformulieren → Neem contact op**. Replies go straight to the sender, because the form sets `Reply-To: [your-email]`. Keep the `duco-form` / `duco-field` / `duco-submit-wrap` markup if you edit the form, because the layout depends on it.

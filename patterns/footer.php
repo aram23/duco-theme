@@ -5,7 +5,7 @@
  * Categories: footer
  * Block Types: core/template-part/footer
  * Inserter: no
- * Description: Black colophon under a hairline: wordmark, discipline and a back-to-top link.
+ * Description: Black footer under a hairline: contact details and footer menu, then the colophon with wordmark, discipline and a back-to-top link.
  *
  * @package Duco
  */
@@ -16,6 +16,7 @@
 	<!-- wp:separator {"className":"duco-rule"} -->
 	<hr class="wp-block-separator has-alpha-channel-opacity duco-rule"/>
 	<!-- /wp:separator -->
+	<?php include __DIR__ . '/footer-info.php'; ?>
 	<!-- wp:group {"className":"duco-colophon","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 	<div class="wp-block-group duco-colophon">
 		<!-- wp:site-title {"level":0,"className":"duco-logo duco-logo--footer"} /-->

@@ -966,6 +966,70 @@ body {
 	margin-block: 0;
 }
 
+/* Footer info: contact details and footer menu, on the same four-column
+   rhythm as the sections above (contact in column 1, menu in column 2). */
+.duco-footer__info {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 32px 24px;
+	padding-block: clamp(36px, 30.3px + 1.43vw, 51px);
+}
+
+.duco-footer__info > * {
+	margin: 0 !important;
+}
+
+.duco-footer__col {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.duco-footer__col > * {
+	margin: 0;
+}
+
+.duco-footer__text,
+.duco-footer__menu {
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.5;
+	color: var(--wp--custom--tone--on-dark-soft);
+}
+
+.duco-footer .duco-footer__text a,
+.duco-footer .duco-footer__menu a {
+	color: var(--duco-white);
+	text-decoration: none;
+}
+
+.duco-footer .duco-footer__text a:hover,
+.duco-footer .duco-footer__menu a:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.duco-footer__menu.wp-block-navigation {
+	gap: 0;
+	align-items: flex-start;
+}
+
+/* Same voice as the contact lines, not the header's mono nav. */
+.duco-footer__menu .wp-block-navigation-item,
+.duco-footer__menu .wp-block-navigation-item__content {
+	font-family: var(--wp--preset--font-family--text);
+	font-weight: 400;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.5;
+	letter-spacing: normal;
+	text-transform: none;
+	padding: 0;
+	color: var(--duco-white);
+}
+
+.duco-footer__kvk {
+	font-variant-numeric: tabular-nums;
+}
+
 .duco-colophon {
 	margin-top: 23px !important;
 	gap: 16px;
@@ -1158,6 +1222,10 @@ dialog.duco-lb::backdrop {
 
 	.duco-slider__nav .duco-frame {
 		margin-right: auto;
+	}
+
+	.duco-footer__info {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	.duco-portfolio-grid .duco-cards {
