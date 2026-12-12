@@ -59,6 +59,9 @@ The "04 frames / Monochrome" label above the gallery is plain text in the patter
 
 ### Choosing the crop
 
+The front page template inserts its four sections as one multi-block pattern (`patterns/front-page.php`), so in the Site Editor they are normal blocks: the hero is a Cover block, the gallery a Gallery block, the About photo an Image block. (A single-block pattern would be shown locked, with only text and image swaps.)
+
+
 Gallery photos and the About photo are cropped to fixed shapes. By default the crop keeps the centre of the photo. To keep the top or bottom instead (say, so heads aren't cut off), select the image in **Appearance → Editor → Templates → Front Page** and pick **Keep top**, **Keep centre** or **Keep bottom** under **Styles** in the right sidebar. The hero photo uses the Cover block's **Focal point** picker instead, which can be set anywhere.
 
 In the editor the gallery shows as a plain two-column grid.
