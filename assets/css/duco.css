@@ -455,10 +455,11 @@ body {
 	list-style: none;
 }
 
-/* Overview: masonry columns, so uncropped covers of mixed shapes don't leave gaps. */
+/* Overview: three masonry columns (two on tablets, one on phones), so
+   uncropped covers of mixed shapes don't leave gaps. */
 .duco-portfolio-grid--2 .duco-cards {
 	display: block;
-	columns: 2;
+	columns: 3;
 	column-gap: 24px;
 }
 
@@ -1115,6 +1116,10 @@ dialog.duco-lb::backdrop {
 
 	.duco-plates__col {
 		display: contents;
+	}
+
+	.duco-portfolio-grid--2 .duco-cards {
+		columns: 2;
 	}
 
 	.duco-header__discipline,
