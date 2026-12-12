@@ -505,14 +505,15 @@ body {
 	margin: 0;
 }
 
+/* Couple names use the index-label voice ("04 / Bruiloften"), a size up. */
 .duco-card__title,
 .duco-card__title a {
-	font-family: var(--wp--preset--font-family--text);
-	font-weight: 400;
-	font-size: 18px;
-	line-height: 1.23;
-	letter-spacing: -0.02em;
-	text-transform: none;
+	font-family: var(--duco-mono);
+	font-weight: 500;
+	font-size: clamp(14px, 13.26px + 0.19vw, 16px); /* 14 → 16 at 390 → 1440 */
+	line-height: 1.2;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
 	color: var(--duco-ink);
 	text-decoration: none;
 }
