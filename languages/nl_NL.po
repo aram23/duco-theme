@@ -214,3 +214,12 @@ msgstr "Header"
 msgctxt "Template part name"
 msgid "Footer"
 msgstr "Footer"
+
+msgid "Keep top"
+msgstr "Bovenkant behouden"
+
+msgid "Keep centre"
+msgstr "Midden behouden"
+
+msgid "Keep bottom"
+msgstr "Onderkant behouden"

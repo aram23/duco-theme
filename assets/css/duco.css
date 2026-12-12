@@ -405,6 +405,19 @@ body {
 	color: var(--duco-ink);
 }
 
+/* Crop choice (Image block → Styles): which part of the photo stays in frame. */
+.is-style-duco-crop-top img {
+	object-position: 50% 0 !important;
+}
+
+.is-style-duco-crop-center img {
+	object-position: 50% 50% !important;
+}
+
+.is-style-duco-crop-bottom img {
+	object-position: 50% 100% !important;
+}
+
 /* Editor: the Plates gallery shows as a simple two-column grid while editing. */
 .editor-styles-wrapper .wp-block-gallery.is-style-duco-plates {
 	display: grid;
