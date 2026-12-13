@@ -35,12 +35,18 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_enqueue_style( 'duco', get_theme_file_uri( 'assets/css/duco.css' ), array(), DUCO_VERSION );
+		// Version by file date as well, so a theme update (or a git pull on the
+		// server) never leaves visitors on a cached stylesheet or script.
+		$ver = function ( $file ) {
+			$time = filemtime( get_theme_file_path( $file ) );
+			return DUCO_VERSION . ( $time ? '.' . $time : '' );
+		};
+		wp_enqueue_style( 'duco', get_theme_file_uri( 'assets/css/duco.css' ), array(), $ver( 'assets/css/duco.css' ) );
 		wp_enqueue_script(
 			'duco',
 			get_theme_file_uri( 'assets/js/duco.js' ),
 			array(),
-			DUCO_VERSION,
+			$ver( 'assets/js/duco.js' ),
 			array(
 				'strategy'  => 'defer',
 				'in_footer' => true,
