@@ -121,6 +121,23 @@ body {
 	margin-block-start: var(--duco-gap, 32px) !important;
 }
 
+/* Sections no longer carry an index line ("02 / De galerij"). A front page or
+   template saved in the Site Editor before that change still has them in the
+   database, so hide them here too (and the hairline that sat under them in
+   About and Contact). The back link on a wedding page is an index line too
+   and stays; only its publish date goes. */
+.duco-hero .duco-index,
+.duco-band > .duco-index:not(:has(.duco-back)),
+:is(.duco-about, .duco-contact) > .duco-index:not(:has(.duco-back)) + .duco-rule,
+.duco-portfolio .duco-index .wp-block-post-date {
+	display: none;
+}
+
+.duco-band > .duco-index:not(:has(.duco-back)) + *,
+:is(.duco-about, .duco-contact) > .duco-index:not(:has(.duco-back)) + .duco-rule + * {
+	margin-block-start: 0 !important;
+}
+
 /* Outline cue ("Explore the work ↓"). */
 .wp-element-button,
 .wp-block-button__link {
