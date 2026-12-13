@@ -60,24 +60,24 @@ msgstr "Het Duco-thema gebruikt Contact Form 7 voor het contactformulier."
 msgid "The get-in-touch form needs Contact Form 7."
 msgstr "Het contactformulier heeft Contact Form 7 nodig."
 
-msgid "Black and white block theme for Duco, wedding photographer, built from the Figma design \"Duco — Wedding photography\". A black masthead, a full-bleed hero with an index line, a Selected work gallery in rows of two that opens full screen, an About band and a get-in-touch form (Contact Form 7). No pricing, no booking."
-msgstr "Zwart-wit blokthema voor Duco, trouwfotograaf, gebouwd op het Figma-ontwerp \"Duco — Wedding photography\". Een zwarte kop, een schermvullende hero met indexregel, een galerij met uitgelicht werk in rijen van twee die schermvullend opent, een Over mij-band en een contactformulier (Contact Form 7). Geen prijzen, geen boekingen."
+msgid "Black and white block theme for Duco, wedding photographer, built from the Figma design \"Duco — Wedding photography\". A black masthead, a full-bleed hero, a Selected work gallery in two columns that opens full screen, an About band and a get-in-touch form (Contact Form 7). No pricing, no booking."
+msgstr "Zwart-wit blokthema voor Duco, trouwfotograaf, gebouwd op het Figma-ontwerp \"Duco — Wedding photography\". Een zwarte kop, een schermvullende hero, een galerij met uitgelicht werk in twee kolommen die schermvullend opent, een Over mij-band en een contactformulier (Contact Form 7). Geen prijzen, geen boekingen."
 
 msgctxt "Pattern title"
 msgid "About: hey, I'm Duco"
 msgstr "Over mij: hé, Duco hier"
 
 msgctxt "Pattern description"
-msgid "Stone band with an index line, a portrait of Duco at work and a short introduction."
-msgstr "Stenen band met een indexregel, een portret van Duco aan het werk en een korte introductie."
+msgid "Stone band with a portrait of Duco at work and a short introduction."
+msgstr "Stenen band met een portret van Duco aan het werk en een korte introductie."
 
 msgctxt "Pattern title"
 msgid "Contact: get in touch"
 msgstr "Contact: zeg het maar"
 
 msgctxt "Pattern description"
-msgid "Black band with an index line, a big \"Get in touch.\" and the form (Contact Form 7). No pricing, no booking."
-msgstr "Zwarte band met een indexregel, een grote kop \"Zeg het maar.\" en het formulier (Contact Form 7). Geen prijzen, geen boekingen."
+msgid "Black band with a big \"Get in touch.\" and the form (Contact Form 7). No pricing, no booking."
+msgstr "Zwarte band met een grote kop \"Zeg het maar.\" en het formulier (Contact Form 7). Geen prijzen, geen boekingen."
 
 msgctxt "Pattern title"
 msgid "Footer"
@@ -96,16 +96,16 @@ msgid "Hero: weddings, unfiltered"
 msgstr "Hero: bruiloften, ongeremd"
 
 msgctxt "Pattern description"
-msgid "Full-bleed photograph with an index line along the top, the two-line statement and a one-line promise along the bottom, and an \"Explore the work\" cue."
-msgstr "Schermvullende foto met een indexregel bovenaan, de statement van twee regels en een belofte van één regel onderaan, en een knop \"Bekijk het werk\"."
+msgid "Full-bleed photograph with the two-line statement and a one-line promise along the bottom, and an \"Explore the work\" cue."
+msgstr "Schermvullende foto met de statement van twee regels en een belofte van één regel onderaan, en een knop \"Bekijk het werk\"."
 
 msgctxt "Pattern title"
 msgid "Work: selected work"
 msgstr "Werk: uitgelicht werk"
 
 msgctxt "Pattern description"
-msgid "Index line, \"Selected work.\" heading with a short note, then a gallery in the Plates style: rows of two (wide + narrow, then narrow + wide) with numbered captions. Opens full screen."
-msgstr "Indexregel, kop \"Uitgelicht werk.\" met een korte tekst, daarna een galerij in de stijl Platen: rijen van twee (breed + smal, dan smal + breed) met genummerde bijschriften. Opent schermvullend."
+msgid "\"Selected work.\" heading with a short note, then a gallery in the Plates style: whole photos in two columns with numbered captions. Opens full screen."
+msgstr "Kop \"Uitgelicht werk.\" met een korte tekst, daarna een galerij in de stijl Platen: hele foto's in twee kolommen met genummerde bijschriften. Opent schermvullend."
 
 msgctxt "Pattern title"
 msgid "Header"

@@ -5,7 +5,7 @@
  * Categories: duco, about
  * Keywords: about, photographer, intro
  * Viewport Width: 1440
- * Description: Stone band with an index line, a portrait of Duco at work and a short introduction.
+ * Description: Stone band with a portrait of Duco at work and a short introduction.
  *
  * The photograph is a placeholder. Replace it with a real one, with real alt text.
  *
@@ -15,19 +15,6 @@
 ?>
 <!-- wp:group {"tagName":"section","anchor":"about","align":"full","className":"duco-band duco-about","style":{"spacing":{"padding":{"top":"clamp(43px, 35.1px + 2.1vw, 65px)","bottom":"var:preset|spacing|60","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"backgroundColor":"stone","layout":{"type":"constrained","contentSize":"1312px"}} -->
 <section id="about" class="wp-block-group alignfull duco-band duco-about has-stone-background-color has-background" style="padding-top:clamp(43px, 35.1px + 2.1vw, 65px);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--40)">
-	<!-- wp:group {"className":"duco-index","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"top"}} -->
-	<div class="wp-block-group duco-index">
-		<!-- wp:paragraph {"className":"duco-label"} -->
-		<p class="duco-label">03 / Over mij</p>
-		<!-- /wp:paragraph -->
-		<!-- wp:paragraph {"className":"duco-label duco-label--soft"} -->
-		<p class="duco-label duco-label--soft">De fotograaf</p>
-		<!-- /wp:paragraph -->
-	</div>
-	<!-- /wp:group -->
-	<!-- wp:separator {"className":"duco-rule"} -->
-	<hr class="wp-block-separator has-alpha-channel-opacity duco-rule"/>
-	<!-- /wp:separator -->
 	<!-- wp:columns {"verticalAlignment":"center","className":"duco-profile"} -->
 	<div class="wp-block-columns are-vertically-aligned-center duco-profile">
 		<!-- wp:column {"verticalAlignment":"center","width":"44.8%","className":"duco-profile__photo"} -->

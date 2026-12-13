@@ -36,6 +36,38 @@ function duco_enquiry_form_template() {
 [email* your-email id:f-email autocomplete:email placeholder "naam@voorbeeld.nl"]
 </div>
 <div class="duco-field duco-field--full">
+<label for="f-when">Datum en locatie <span class="duco-opt">(als jullie het al weten)</span></label>
+[text your-when id:f-when placeholder "Bijvoorbeeld 14 juni 2027, Utrecht"]
+</div>
+<div class="duco-field duco-field--full">
+<label for="f-msg">Bericht</label>
+[textarea* your-message id:f-msg minlength:10 placeholder "Vertel me wat jullie van plan zijn…"]
+</div>
+<div class="duco-form__foot">
+<span class="duco-submit-wrap">[submit class:duco-submit "Verstuur bericht"]</span>
+</div>
+</div>
+CF7;
+}
+
+/**
+ * Dutch field markup of the previous release (name, email, message only).
+ * Kept only to recognise untouched forms so they can be upgraded.
+ *
+ * @return string
+ */
+function duco_enquiry_form_template_v3() {
+	return <<<'CF7'
+<div class="duco-form">
+<div class="duco-field">
+<label for="f-name">Naam</label>
+[text* your-name id:f-name autocomplete:name placeholder "Jullie namen"]
+</div>
+<div class="duco-field">
+<label for="f-email">E-mail</label>
+[email* your-email id:f-email autocomplete:email placeholder "naam@voorbeeld.nl"]
+</div>
+<div class="duco-field duco-field--full">
 <label for="f-msg">Bericht</label>
 [textarea* your-message id:f-msg minlength:10 placeholder "Vertel me wat jullie van plan zijn…"]
 </div>
@@ -80,7 +112,7 @@ CF7;
  * @return string
  */
 function duco_enquiry_mail_body() {
-	return "Van: [your-name] <[your-email]>\n\n[your-message]\n\n-- \nVerstuurd via het contactformulier op [_site_title] ([_site_url])";
+	return "Van: [your-name] <[your-email]>\nDatum en locatie: [your-when]\n\n[your-message]\n\n-- \nVerstuurd via het contactformulier op [_site_title] ([_site_url])";
 }
 
 /**
@@ -161,9 +193,14 @@ CF7;
 }
 
 /**
- * Bring a form the theme created with an earlier, English release up to the
- * current Dutch fields, mail and messages, but only if nobody has edited its
- * fields since. Edited forms are left alone.
+ * Bring a form the theme created with an earlier release up to the current
+ * fields, but only if nobody has edited its fields since. Edited forms are
+ * left alone.
+ *
+ * Forms from the English releases also get the Dutch mail and messages. The
+ * previous Dutch form only gets the new optional "Datum en locatie" field,
+ * plus the new mail body if that was never edited, so a changed recipient or
+ * subject stays as Duco set it.
  *
  * @param int $id CF7 form ID.
  */
@@ -176,8 +213,21 @@ function duco_upgrade_enquiry_form( $id ) {
 	$norm  = function ( $text ) {
 		return trim( str_replace( "\r\n", "\n", (string) $text ) );
 	};
+	$current = $norm( $props['form'] );
+
+	if ( $current === $norm( duco_enquiry_form_template_v3() ) ) {
+		$props['form'] = duco_enquiry_form_template();
+		$old_body      = "Van: [your-name] <[your-email]>\n\n[your-message]\n\n-- \nVerstuurd via het contactformulier op [_site_title] ([_site_url])";
+		if ( isset( $props['mail']['body'] ) && $norm( $props['mail']['body'] ) === $norm( $old_body ) ) {
+			$props['mail']['body'] = duco_enquiry_mail_body();
+		}
+		$form->set_properties( $props );
+		$form->save();
+		return;
+	}
+
 	$known = array( $norm( duco_enquiry_form_template_v1() ), $norm( duco_enquiry_form_template_v2() ) );
-	if ( ! in_array( $norm( $props['form'] ), $known, true ) ) {
+	if ( ! in_array( $current, $known, true ) ) {
 		return;
 	}
 	$props['form']     = duco_enquiry_form_template();
@@ -225,7 +275,7 @@ function duco_enquiry_form_id( $create = false ) {
 
 	if ( $new_id ) {
 		update_option( DUCO_FORM_OPTION, $new_id, false );
-		update_option( DUCO_FORM_OPTION . '_rev', '3', false );
+		update_option( DUCO_FORM_OPTION . '_rev', '4', false );
 	}
 	return $new_id;
 }
@@ -236,9 +286,9 @@ add_action(
 	function () {
 		if ( current_user_can( 'manage_options' ) ) {
 			$id = duco_enquiry_form_id( true );
-			if ( $id && get_option( DUCO_FORM_OPTION . '_rev' ) !== '3' ) {
+			if ( $id && get_option( DUCO_FORM_OPTION . '_rev' ) !== '4' ) {
 				duco_upgrade_enquiry_form( $id );
-				update_option( DUCO_FORM_OPTION . '_rev', '3', false );
+				update_option( DUCO_FORM_OPTION . '_rev', '4', false );
 			}
 		}
 	}

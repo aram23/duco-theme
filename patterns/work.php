@@ -5,7 +5,7 @@
  * Categories: duco, gallery
  * Keywords: gallery, portfolio, work, plates
  * Viewport Width: 1440
- * Description: Index line, "Selected work." heading with a short note, then a gallery in the Plates style: rows of two (wide + narrow, then narrow + wide) with numbered captions. Opens full screen.
+ * Description: "Selected work." heading with a short note, then a gallery in the Plates style: whole photos in two columns with numbered captions. Opens full screen.
  *
  * Placeholder images and captions. Replace the images in the gallery with Duco's
  * own photographs (with real alt text). Order in the gallery = frame order.
@@ -23,16 +23,6 @@ $duco_plates = array(
 ?>
 <!-- wp:group {"tagName":"section","anchor":"work","align":"full","className":"duco-band duco-work","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|70","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"backgroundColor":"paper","layout":{"type":"constrained","contentSize":"1312px"}} -->
 <section id="work" class="wp-block-group alignfull duco-band duco-work has-paper-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--40)">
-	<!-- wp:group {"className":"duco-index","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"top"}} -->
-	<div class="wp-block-group duco-index">
-		<!-- wp:paragraph {"className":"duco-label"} -->
-		<p class="duco-label">02 / De galerij</p>
-		<!-- /wp:paragraph -->
-		<!-- wp:paragraph {"className":"duco-label duco-label--soft"} -->
-		<p class="duco-label duco-label--soft">04 beelden&nbsp; /&nbsp; Monochroom</p>
-		<!-- /wp:paragraph -->
-	</div>
-	<!-- /wp:group -->
 	<!-- wp:group {"className":"duco-work__head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
 	<div class="wp-block-group duco-work__head">
 		<!-- wp:heading {"fontSize":"x-large"} -->
