@@ -252,17 +252,12 @@ body {
 	width: 100% !important; /* core sets width:auto for bottom-left content */
 	display: flex;
 	flex-direction: column;
-	justify-content: space-between;
+	justify-content: flex-end;
 	gap: 40px;
 }
 
 .duco-hero .wp-block-cover__inner-container > * {
 	margin: 0;
-}
-
-.duco-hero .duco-label {
-	font-size: clamp(9px, 8.26px + 0.19vw, 11px);
-	line-height: 1.1;
 }
 
 .duco-hero__message {
@@ -319,7 +314,7 @@ body {
 }
 
 .duco-plates {
-	--duco-plate-cols: 3;
+	--duco-plate-cols: 2;
 	--duco-plate-gap: clamp(32px, 26.3px + 1.43vw, 42px);
 	display: grid;
 	grid-template-columns: repeat(var(--duco-plate-cols), minmax(0, 1fr));
@@ -327,16 +322,12 @@ body {
 	align-items: start;
 }
 
-/* Whole photos: three stacked columns (see inc/plates.php). */
+/* Whole photos: two stacked columns (see inc/plates.php). */
 .duco-plates__col {
 	display: flex;
 	flex-direction: column;
 	gap: var(--duco-plate-gap);
 	min-width: 0;
-}
-
-.duco-plates .duco-plate {
-	order: var(--duco-i, 0);
 }
 
 .duco-plates .duco-plate {
@@ -355,7 +346,17 @@ body {
 	transition: filter 0.35s;
 }
 
-/* "Plates, cropped to even rows": every photo cropped to the same 4:5 frame. */
+/* "Plates, cropped to even rows": every photo cropped to the same 4:5 frame,
+   in rows of three. */
+.duco-plates--cropped {
+	--duco-plate-cols: 3;
+}
+
+/* Long reportages: a landscape photo now and then runs the full width. */
+.duco-plates .duco-plate--full {
+	grid-column: 1 / -1;
+}
+
 .duco-plates--cropped .duco-plate img {
 	height: auto !important;
 	aspect-ratio: 4 / 5;
@@ -751,7 +752,7 @@ body {
 }
 
 .duco-about__title {
-	font-size: clamp(58px, 40.17px + 4.571vw, 106px);
+	font-size: var(--wp--preset--font-size--x-large);
 	line-height: 0.87;
 	letter-spacing: -0.014em;
 }
@@ -822,6 +823,10 @@ body {
 	grid-column: 1 / -1;
 }
 
+.duco-field .duco-opt {
+	color: var(--wp--custom--tone--on-dark);
+}
+
 .duco-field label {
 	font-size: 14px;
 	line-height: 1.2;
@@ -861,7 +866,7 @@ body {
 }
 
 .duco-form ::placeholder {
-	color: var(--wp--custom--tone--on-dark);
+	color: var(--wp--custom--tone--placeholder);
 	opacity: 1;
 }
 
@@ -1188,12 +1193,17 @@ dialog.duco-lb::backdrop {
 	}
 
 	/* Columns fold into rows of two, back in gallery order. */
-	.duco-plates {
+	.duco-plates,
+	.duco-plates--cropped {
 		--duco-plate-cols: 2;
 	}
 
 	.duco-plates__col {
 		display: contents;
+	}
+
+	.duco-plates .duco-plate {
+		order: var(--duco-i, 0);
 	}
 
 	.duco-portfolio-grid--2 .duco-cards {
@@ -1247,7 +1257,8 @@ dialog.duco-lb::backdrop {
 		columns: 1;
 	}
 
-	.duco-plates {
+	.duco-plates,
+	.duco-plates--cropped {
 		--duco-plate-cols: 1;
 	}
 
@@ -1287,6 +1298,13 @@ dialog.duco-lb::backdrop {
 @media (max-width: 420px) {
 	.duco-hero__title {
 		white-space: normal;
+	}
+}
+
+/* Small phones: the two same-page links go, Portfolio and Contact stay. */
+@media (max-width: 379px) {
+	.duco-nav .wp-block-navigation-item:has(> a[href$="#work"], > a[href$="#about"]) {
+		display: none;
 	}
 }
 

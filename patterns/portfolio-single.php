@@ -17,7 +17,6 @@ $duco_back = '<a href="' . esc_url( duco_portfolio_url() ) . '">← Alle bruilof
 		<!-- wp:paragraph {"className":"duco-label duco-back"} -->
 		<p class="duco-label duco-back"><?php echo $duco_back; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 		<!-- /wp:paragraph -->
-		<!-- wp:post-date {"format":"F Y","className":"duco-label duco-label--soft"} /-->
 	</div>
 	<!-- /wp:group -->
 	<!-- wp:group {"className":"duco-work__head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->

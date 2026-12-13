@@ -62,7 +62,8 @@
 				"on-dark": "#b2b2ad",
 				"on-dark-soft": "#c2c2bd",
 				"field": "#131313",
-				"field-line": "rgba(250, 250, 247, 0.3)",
+				"field-line": "rgba(250, 250, 247, 0.42)",
+				"placeholder": "#8a8a85",
 				"cue-line": "rgba(250, 250, 247, 0.48)",
 				"rule": "rgba(14, 14, 14, 0.2)",
 				"rule-stone": "rgba(14, 14, 14, 0.22)",
@@ -251,17 +252,17 @@
 				{
 					"slug": "x-large",
 					"name": "Section heading",
-					"size": "clamp(55px, 35.31px + 5.048vw, 108px)"
+					"size": "clamp(44px, 36.57px + 1.905vw, 64px)"
 				},
 				{
 					"slug": "xx-large",
 					"name": "Statement",
-					"size": "clamp(65px, 46.06px + 4.857vw, 116px)"
+					"size": "min(17vw, clamp(65px, 46.06px + 4.857vw, 116px))"
 				},
 				{
 					"slug": "colossal",
 					"name": "Hero",
-					"size": "clamp(74px, 50.97px + 5.905vw, 136px)"
+					"size": "min(19vw, clamp(74px, 50.97px + 5.905vw, 136px))"
 				}
 			]
 		},

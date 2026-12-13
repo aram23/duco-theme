@@ -1,6 +1,6 @@
 # Duco: WordPress block theme
 
-Black and white block theme for Duco, wedding photographer. It follows the Figma file **Duco — Wedding photography** (desktop frame 1440, mobile frame 390): a black masthead, a full-bleed hero, a "Selected work" gallery in three columns that opens full screen, an About band and a get-in-touch form. There's no pricing and no booking.
+Black and white block theme for Duco, wedding photographer. It follows the Figma file **Duco — Wedding photography** (desktop frame 1440, mobile frame 390): a black masthead, a full-bleed hero, a "Selected work" gallery in two columns that opens full screen, an About band and a get-in-touch form. There's no pricing and no booking.
 
 Requires WordPress 6.6+ and PHP 7.4+. The form needs **Contact Form 7**.
 
@@ -17,16 +17,16 @@ All visitor-facing text is Dutch, and the front end always outputs `<html lang="
 
 - **Site Language:** set **Settings → General → Site Language** to **Nederlands**. That switches wp-admin, dates, pagination and Contact Form 7's own strings to Dutch, and loads `languages/nl_NL.mo`.
 - **Theme strings** in PHP (admin notes, block style labels, pattern titles, `theme.json` preset names) and the lightbox labels use the `duco` text domain. Translations live in `languages/nl_NL.po` (source) and `languages/nl_NL.mo` (compiled). Edit the `.po` in Poedit or Loco Translate and recompile when strings change.
-- **Contact form:** a new install creates the form in Dutch. A form the theme created in English (either earlier release) is switched to Dutch once, on the next admin page load, but only if its fields were never edited.
+- **Contact form:** a new install creates the form in Dutch. A form the theme created in English (either earlier release) is switched to Dutch once, on the next admin page load, but only if its fields were never edited. A Dutch form from the previous release gets the new optional "Datum en locatie" field the same way; its recipient, subject and messages are left as they are.
 - **Site Editor:** templates or parts customised in the Site Editor live in the database and override the theme files. If something still shows English, open it in Appearance → Editor and reset it.
-- **Display headings** were chosen to fit the same widths as the English: "Bruiloften. / Ongeremd." still fits on one line per word at 375px, "Zeg het maar." stays on one line on mobile, and "Hé, Duco hier." fits the About column on desktop.
+- **Display headings** were chosen to fit the same widths as the English: "Bruiloften. / Ongeremd." fits on one line per word down to 320px, "Zeg het maar." stays on one line on mobile, and "Hé, Duco hier." fits the About column on desktop.
 
 ## Structure
 
 | Figma frame | Theme file | Built from |
 | --- | --- | --- |
 | Navigation (sticky black masthead) | `parts/header.html` → `patterns/header.php` | Site Title + paragraph + Navigation (anchor links) |
-| Hero | `patterns/hero.php` | Cover block: index line, H1, paragraph, "Explore the work" button |
+| Hero | `patterns/hero.php` | Cover block: H1, paragraph, "Explore the work" button |
 | Selected work | `patterns/work.php` + `inc/plates.php` | Core Gallery block with the **Plates** style |
 | About Duco | `patterns/about.php` | Columns: image + heading and two paragraphs |
 | Get in touch | `patterns/contact.php` + `inc/contact-form.php` | Columns + `[duco_enquiry_form]` (CF7) |
@@ -37,9 +37,10 @@ Tokens live in `theme.json`, component CSS in `assets/css/duco.css`. Fluid sizes
 
 ### Tokens
 
-- **Palette:** Ink `#0b0b0b` (`black`), Paper white `#fafaf7` (`white`), Paper `#f6f6f3` (gallery band), Stone `#eaeae6` (About band), Grey `#54544f`. Text and hairline tints (`#0e0e0e`, `#4a4a47`, `#b2b2ad`, `#c2c2bd`, field `#131313`, rules at 20–30% alpha) sit in `settings.custom.tone` (`--wp--custom--tone--*`) and aren't offered as colours. Custom colours and gradients stay off in the editor.
-- **Type:** Barlow Condensed Bold for display (uppercase), Inter 400/700 for text and the wordmark, IBM Plex Mono Medium for index lines, labels and buttons. All self-hosted in `assets/fonts` (latin + latin-ext, SIL Open Font License, from Fontsource), so there are no Google Fonts requests.
-- **Display sizes:** hero 74→136, section heading 55→108, About 58→106, "Zeg het maar." 65→116 (mobile→desktop, px).
+- **Palette:** Ink `#0b0b0b` (`black`), Paper white `#fafaf7` (`white`), Paper `#f6f6f3` (gallery band), Stone `#eaeae6` (About band), Grey `#54544f`. Text and hairline tints (`#0e0e0e`, `#4a4a47`, `#b2b2ad`, `#c2c2bd`, field `#131313`, rules at 20–30% alpha, form field lines at 42%, placeholder `#8a8a85`) sit in `settings.custom.tone` (`--wp--custom--tone--*`) and aren't offered as colours. Custom colours and gradients stay off in the editor.
+- **Type:** Barlow Condensed Bold for display (uppercase), Inter 400/700 for text and the wordmark, IBM Plex Mono Medium for labels, frame numbers and buttons. All self-hosted in `assets/fonts` (latin + latin-ext, SIL Open Font License, from Fontsource), so there are no Google Fonts requests.
+- **Display sizes:** hero 74→136, "Zeg het maar." 65→116, section headings (and About, page titles) 44→64 (mobile→desktop, px). Only the hero and the contact heading are set big, so the photos carry the page. On phones narrower than 390px the hero and contact headings shrink with the screen (19vw and 17vw) so they never overflow.
+- **Sections** carry no index line (no "02 / De galerij" numbering): the heading names the section, and the frame numbers on the photos are the only numbering.
 - **Spacing:** `40` gutter 20→64, `60`/`70` band top/bottom padding, content width 1312.
 - The ↗ arrow is drawn as a CSS mask because the font subsets don't include U+2197. ↓ and ↑ come from the fonts.
 - The wordmark adds the full stop in CSS: keep the site title as plain "Duco".
@@ -48,14 +49,15 @@ Tokens live in `theme.json`, component CSS in `assets/css/duco.css`. Fluid sizes
 
 Duco edits it as a normal core Gallery block: add, remove, reorder, caption, alt text. With the **Plates** style selected, the front end re-renders it as the Figma spread:
 
-- photos go in three columns, dealt left to right (01, 02, 03 across the top, then 04 under 01…), so portrait and landscape photos stack without gaps
+- photos go in two columns, dealt left to right (01, 02 across the top, then 03 under 01…), so portrait and landscape photos stack without gaps
+- in a long gallery (7 photos or more, so a whole wedding) a landscape photo runs the full width after every run of four or more photos, to break the rhythm. This picks itself from the photos' proportions; reorder the gallery to choose which landscape photos get it
 - every photo is shown whole, at its own proportions. Choose the **Plates, cropped to even rows** style instead to crop them all to 4:5 in even rows of three
-- each caption gets a frame number (`01 /`, `02 /`…)
+- each caption gets a frame number (`01 /`, `02 /`…). Photos without a caption get no caption line
 - write captions as **`Title | Moment`**: "The confetti rush | The ceremony" sets the title next to the number and the moment small on the right
 - clicking a photo opens the full-screen viewer (swipe, arrow keys, Prev/Next, Esc)
 - below 900px wide the columns fold into rows of two (back in gallery order), below 700px into one column
+- on phones under 380px the menu shows only Portfolio and Contact; Werk and Over mij are sections of the same page
 
-The "04 frames / Monochrome" label above the gallery is plain text in the pattern: update the count if the number of photos changes.
 
 ### Choosing the crop
 
@@ -77,7 +79,7 @@ Footers saved in the Site Editor before this existed get the two columns added a
 
 ## Contact form
 
-`[duco_enquiry_form]` renders the theme's CF7 form: Naam, E-mail, Bericht and a "Verstuur bericht" button. Edit fields, recipient (defaults to the site admin email) and messages under **Contact → Contactformulieren → Neem contact op**. Replies go straight to the sender, because the form sets `Reply-To: [your-email]`. Keep the `duco-form` / `duco-field` / `duco-submit-wrap` markup if you edit the form, because the layout depends on it.
+`[duco_enquiry_form]` renders the theme's CF7 form: Naam, E-mail, an optional Datum en locatie, Bericht and a "Verstuur bericht" button. The date is optional on purpose: it lets Duco check availability in his first reply, without turning the form into a booking form. Edit fields, recipient (defaults to the site admin email) and messages under **Contact → Contactformulieren → Neem contact op**. Replies go straight to the sender, because the form sets `Reply-To: [your-email]`. Keep the `duco-form` / `duco-field` / `duco-submit-wrap` markup if you edit the form, because the layout depends on it.
 
 Sites that already have the form from version 0.1 (with date, place and a "date is flexible" checkbox) are moved to the new three fields on the next admin page load, but only if the form was never edited. An edited form is left alone.
 
