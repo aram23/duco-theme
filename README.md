@@ -15,7 +15,8 @@ Requires WordPress 6.6+ and PHP 7.4+. The form needs **Contact Form 7**.
 
 All visitor-facing text is Dutch, and the front end always outputs `<html lang="nl-NL">`.
 
-- **Site Language:** set **Settings → General → Site Language** to **Nederlands**. That switches wp-admin, dates, pagination and Contact Form 7's own strings to Dutch, and loads `languages/nl_NL.mo`.
+- **Visitors always get Dutch.** On the front end the theme loads its own Dutch strings (lightbox and slider buttons, the Portfolio's archive title) and sets the skip link and the 404 tab title in Dutch, whatever the Site Language is. wp-admin keeps the admin's language.
+- **Site Language:** still set **Settings → General → Site Language** to **Nederlands**. That switches wp-admin, dates, pagination and Contact Form 7's own strings to Dutch, and loads `languages/nl_NL.mo`.
 - **Theme strings** in PHP (admin notes, block style labels, pattern titles, `theme.json` preset names) and the lightbox labels use the `duco` text domain. Translations live in `languages/nl_NL.po` (source) and `languages/nl_NL.mo` (compiled). Edit the `.po` in Poedit or Loco Translate and recompile when strings change.
 - **Contact form:** a new install creates the form in Dutch. A form the theme created in English (either earlier release) is switched to Dutch once, on the next admin page load, but only if its fields were never edited. A Dutch form from the previous release gets the new optional "Datum en locatie" field the same way; its recipient, subject and messages are left as they are.
 - **Site Editor:** templates or parts customised in the Site Editor live in the database and override the theme files. If something still shows English, open it in Appearance → Editor and reset it.
@@ -49,13 +50,13 @@ Tokens live in `theme.json`, component CSS in `assets/css/duco.css`. Fluid sizes
 
 Duco edits it as a normal core Gallery block: add, remove, reorder, caption, alt text. With the **Plates** style selected, the front end re-renders it as the Figma spread:
 
-- photos go in two columns, dealt left to right (01, 02 across the top, then 03 under 01…), so portrait and landscape photos stack without gaps
+- photos go in two columns (01, 02 across the top), packed by `assets/js/duco.js` so portrait and landscape photos stack without gaps. The markup stays in gallery order, so keyboard and screen-reader users meet the photos 01, 02, 03… Without JavaScript they sit in plain rows of two
 - in a long gallery (7 photos or more, so a whole wedding) a landscape photo runs the full width after every run of four or more photos, to break the rhythm. This picks itself from the photos' proportions; reorder the gallery to choose which landscape photos get it
 - every photo is shown whole, at its own proportions. Choose the **Plates, cropped to even rows** style instead to crop them all to 4:5 in even rows of three
 - each caption gets a frame number (`01 /`, `02 /`…). Photos without a caption get no caption line
 - write captions as **`Title | Moment`**: "The confetti rush | The ceremony" sets the title next to the number and the moment small on the right
 - clicking a photo opens the full-screen viewer (swipe, arrow keys, Prev/Next, Esc)
-- below 900px wide the columns fold into rows of two (back in gallery order), below 700px into one column
+- below 900px wide the photos sit in rows of two, below 700px in one column
 - on phones under 380px the menu shows only Portfolio and Contact; Werk and Over mij are sections of the same page
 
 
@@ -85,7 +86,7 @@ Sites that already have the form from version 0.1 (with date, place and a "date 
 
 To use another CF7 form, replace the shortcode in the contact section with that form's own `[contact-form-7 …]` shortcode and add `html_class="duco-cf7"`.
 
-Without CF7, logged-in admins see a note in the form slot and visitors see nothing there.
+Without CF7 (or before an admin has loaded wp-admin once, which creates the form), visitors never see an empty column: the slot shows "Het formulier is even niet beschikbaar…" with a "Naar mijn gegevens" button that jumps to the contact details in the footer. Logged-in admins also see a note on installing CF7.
 
 ## Placeholders to replace before launch
 
@@ -121,9 +122,9 @@ To add one:
 
 Where they show up:
 
-- **/portfolio/**: overview of all weddings, newest first, covers uncropped in three masonry columns (two on tablets, one on phones) (`templates/archive-duco_portfolio.html` → `patterns/portfolio-overview.php`).
+- **/portfolio/**: overview of all weddings, newest first, covers cropped to 4:5 in even rows of three (two on tablets, one on phones). The crop keeps the upper part of a portrait cover, so pick a cover whose subject sits in the middle or upper half (`templates/archive-duco_portfolio.html` → `patterns/portfolio-overview.php`).
 - **/portfolio/anna-tom/**: one wedding with its full gallery, followed by the contact form (`templates/single-duco_portfolio.html` → `patterns/portfolio-single.php`).
-- **Homepage**: "04 / Bruiloften", right under "Over mij", is a sideways slider with every published wedding, newest first (`patterns/portfolios.php`). Covers share one height and keep their own proportions; swipe, scroll, use the Vorige/Volgende buttons, or focus the row and use the arrow keys. No autoplay. It stays hidden until the first portfolio is published. If the front page was saved in the Site Editor before this section existed, the slider is still added under "Over mij" automatically (and the old three-card block is left out), so there's no need to reset the template.
+- **Homepage**: "04 / Bruiloften", right under "Over mij", is a sideways slider with every published wedding, newest first (`patterns/portfolios.php`). On tablets and desktop, covers share one height and keep their own proportions. On phones they use the overview's 4:5 crop, one at a time with the next one peeking in; swipe, scroll, use the Vorige/Volgende buttons, or focus the row and use the arrow keys. No autoplay. It stays hidden until the first portfolio is published. If the front page was saved in the Site Editor before this section existed, the slider is still added under "Over mij" automatically (and the old three-card block is left out), so there's no need to reset the template.
 - **Menu**: "Portfolio" sits between "Werk" and "Over mij".
 
 Permalinks are refreshed automatically the first time the theme version changes. If /portfolio/ gives a 404 anyway, open Settings → Permalinks and click Save.

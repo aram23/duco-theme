@@ -78,3 +78,22 @@ add_filter(
 	10,
 	2
 );
+
+// The contact column is the target of the form's fallback link
+// ("Naar mijn gegevens"). Footers saved before it had an anchor get one.
+add_filter(
+	'render_block_core/group',
+	function ( $html, $block ) {
+		$class = ' ' . ( isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '' ) . ' ';
+		if ( false === strpos( $class, ' duco-footer__contact ' ) ) {
+			return $html;
+		}
+		$tags = new WP_HTML_Tag_Processor( $html );
+		if ( $tags->next_tag() && null === $tags->get_attribute( 'id' ) ) {
+			$tags->set_attribute( 'id', 'contactgegevens' );
+		}
+		return $tags->get_updated_html();
+	},
+	10,
+	2
+);

@@ -339,12 +339,17 @@ body {
 	align-items: start;
 }
 
-/* Whole photos: two stacked columns (see inc/plates.php). */
-.duco-plates__col {
-	display: flex;
-	flex-direction: column;
-	gap: var(--duco-plate-gap);
-	min-width: 0;
+/* Whole photos in gallery order. On desktop duco.js packs them into two
+   columns: 1px rows, each photo spanning its own height plus the gap. */
+.duco-plates.is-masonry {
+	grid-auto-rows: 1px;
+	row-gap: 0;
+	margin-bottom: calc(-1 * var(--duco-plate-gap)) !important;
+}
+
+.duco-plates.is-masonry > .duco-plate {
+	align-self: start;
+	margin-bottom: var(--duco-plate-gap);
 }
 
 .duco-plates .duco-plate {
@@ -487,17 +492,14 @@ body {
 	list-style: none;
 }
 
-/* Overview: three masonry columns (two on tablets, one on phones), so
-   uncropped covers of mixed shapes don't leave gaps. */
-.duco-portfolio-grid--2 .duco-cards {
-	display: block;
-	columns: 3;
-	column-gap: 24px;
-}
-
-.duco-portfolio-grid--2 .duco-cards > li {
-	break-inside: avoid;
-	margin-bottom: clamp(32px, 26.3px + 1.43vw, 42px);
+/* Overview: even rows of three (two on tablets, one on phones). Covers are
+   cropped to one 4:5 frame so names and places line up; the wedding page
+   itself shows every photo whole. The crop keeps the upper part of a
+   portrait, where the faces usually are. */
+.duco-portfolio-grid .duco-card .duco-card__photo img {
+	aspect-ratio: 4 / 5;
+	object-fit: cover !important;
+	object-position: 50% 30% !important;
 }
 
 .duco-cards > li {
@@ -512,7 +514,7 @@ body {
 	margin: 0 0 13px;
 }
 
-/* Covers are shown whole, at their own proportions. */
+/* Covers are shown whole in the slider; the overview grid crops them (above). */
 .duco-card__photo img {
 	display: block;
 	width: 100%;
@@ -535,15 +537,16 @@ body {
 	margin: 0;
 }
 
-/* Couple names use the index-label voice ("04 / Bruiloften"), a size up. */
+/* Couple names in the same voice as the photo captions ("De confettiregen");
+   mono stays for the place and date beside them. */
 .duco-card__title,
 .duco-card__title a {
-	font-family: var(--duco-mono);
-	font-weight: 500;
-	font-size: clamp(14px, 13.26px + 0.19vw, 16px); /* 14 → 16 at 390 → 1440 */
-	line-height: 1.2;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
+	font-family: var(--wp--preset--font-family--text);
+	font-weight: 400;
+	font-size: 18px;
+	line-height: 1.23;
+	letter-spacing: -0.02em;
+	text-transform: none;
 	color: var(--duco-ink);
 	text-decoration: none;
 }
@@ -704,7 +707,7 @@ body {
 
 .duco-slider__btn:disabled {
 	cursor: default;
-	opacity: 0.3;
+	opacity: 0.45;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -720,6 +723,7 @@ body {
 
 .duco-back a {
 	text-decoration: none;
+	padding-block: 5px; /* 24px tap target, line height unchanged */
 }
 
 .duco-back a:hover {
@@ -992,6 +996,25 @@ body {
 	color: var(--wp--custom--tone--on-dark);
 }
 
+/* Shown instead of the form when it can't render: a line and a cue down to
+   the contact details in the footer, never an empty column. */
+.duco-form-fallback {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+	padding-top: 8px;
+}
+
+.duco-form-fallback p {
+	margin: 0;
+	max-width: 34em;
+}
+
+.duco-form-missing + .duco-form-fallback {
+	margin-top: 24px;
+}
+
 /* ---------- Footer ---------- */
 
 .wp-site-blocks > .duco-site-footer {
@@ -1036,6 +1059,13 @@ body {
 .duco-footer .duco-footer__menu a {
 	color: var(--duco-white);
 	text-decoration: none;
+	padding-block: 3px;
+}
+
+/* Lines of links sit 24px apart, so each is an easy tap (WCAG 2.2 target size). */
+.duco-footer__text:has(a),
+.duco-footer .duco-footer__menu .wp-block-navigation-item__content {
+	line-height: 1.75;
 }
 
 .duco-footer .duco-footer__text a:hover,
@@ -1084,6 +1114,13 @@ body {
 .duco-colophon__top a {
 	text-decoration: none;
 	letter-spacing: 0.05em;
+	padding-block: 5px;
+}
+
+/* The footer's top hairline separates it from the black contact band. After
+   a light band the colour change already does that, so the line goes. */
+.wp-site-blocks:not(:has(.duco-main > .duco-contact:last-child)) .duco-footer > .duco-rule:first-child {
+	display: none;
 }
 
 .duco-colophon__top a::after {
@@ -1209,22 +1246,14 @@ dialog.duco-lb::backdrop {
 		--duco-cols: 2;
 	}
 
-	/* Columns fold into rows of two, back in gallery order. */
+	/* Rows of two, in gallery order (duco.js packs columns above 900px only). */
 	.duco-plates,
 	.duco-plates--cropped {
 		--duco-plate-cols: 2;
 	}
 
-	.duco-plates__col {
-		display: contents;
-	}
-
-	.duco-plates .duco-plate {
-		order: var(--duco-i, 0);
-	}
-
 	.duco-portfolio-grid--2 .duco-cards {
-		columns: 2;
+		--duco-cols: 2;
 	}
 
 	.duco-header__discipline,
@@ -1271,7 +1300,6 @@ dialog.duco-lb::backdrop {
 
 	.duco-portfolio-grid .duco-cards {
 		--duco-cols: 1;
-		columns: 1;
 	}
 
 	.duco-plates,
@@ -1294,6 +1322,25 @@ dialog.duco-lb::backdrop {
 }
 
 @media (max-width: 600px) {
+	/* One slide in view: every cover in the same 4:5 frame as the overview,
+	   with the next one peeking in, so no slide leaves a gap above or below. */
+	.duco-slider .duco-cards {
+		align-items: flex-start;
+	}
+
+	.duco-slider .duco-cards > li {
+		width: 82vw;
+	}
+
+	.duco-slider .duco-card .duco-card__photo img {
+		width: 100%;
+		max-width: none;
+		max-height: none;
+		aspect-ratio: 4 / 5;
+		object-fit: cover !important;
+		object-position: 50% 30% !important;
+	}
+
 	.duco-cf7 .duco-form,
 	.duco-form {
 		grid-template-columns: minmax(0, 1fr);

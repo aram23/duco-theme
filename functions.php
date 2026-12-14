@@ -92,6 +92,43 @@ add_filter(
 );
 
 /**
+ * Visitors always get Dutch, whatever Settings → General → Site Language says.
+ * The theme's own strings (lightbox and slider buttons) load the bundled
+ * nl_NL translation on the front end, and the few core strings a visitor can
+ * see are set in Dutch here. wp-admin keeps the admin's own language.
+ * Setting Site Language to Nederlands is still best: it also covers dates,
+ * pagination and Contact Form 7's own messages.
+ */
+add_action(
+	'after_setup_theme',
+	function () {
+		$locale = determine_locale();
+		if ( is_admin() || 0 === strpos( $locale, 'nl' ) ) {
+			return;
+		}
+		// Filed under the current locale, so lookups in that locale find it.
+		load_textdomain( 'duco', get_template_directory() . '/languages/nl_NL.mo', $locale );
+	},
+	11
+);
+
+add_filter(
+	'gettext',
+	function ( $translation, $text, $domain ) {
+		if ( 'default' !== $domain || is_admin() || 0 === strpos( determine_locale(), 'nl' ) ) {
+			return $translation;
+		}
+		$dutch = array(
+			'Skip to content' => 'Direct naar de inhoud',
+			'Page not found'  => 'Pagina niet gevonden',
+		);
+		return isset( $dutch[ $text ] ) ? $dutch[ $text ] : $translation;
+	},
+	10,
+	3
+);
+
+/**
  * Block styles and pattern category.
  */
 add_action(

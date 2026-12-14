@@ -4,8 +4,9 @@
  *
  * A core Gallery block with the "Plates" style is re-rendered on the front end
  * as the Selected work spread. "Plates" shows every photo whole, at its own
- * proportions, stacked in two columns that are dealt left to right (01, 02
- * across the top), so mixed portrait and landscape photos leave no gaps. In a
+ * proportions, packed into two columns (01, 02 across the top) by
+ * assets/js/duco.js, so mixed portrait and landscape photos leave no gaps
+ * while the markup stays in gallery order. In a
  * long gallery (seven photos or more, so a whole wedding) a landscape photo
  * runs the full width every few frames to break the rhythm. "Plates, cropped
  * to even rows" crops them all to 4:5 in plain rows of three (the Image
@@ -108,33 +109,23 @@ function duco_render_plates( $html, $block ) {
 		// Even crops line up as plain rows of three.
 		$rows = implode( '', $figures );
 	} else {
-		// Whole photos: deal them into two stacked columns. In a long gallery a
-		// landscape photo goes full width after every run of at least four
-		// (an even run, so both columns end level and tablets keep full rows).
+		// Whole photos, in gallery order, so keyboard and screen readers meet
+		// them 01, 02, 03… On desktop duco.js packs them into two columns
+		// (masonry); without JS they sit in plain rows of two. In a long
+		// gallery a landscape photo runs the full width after every run of at
+		// least four (an even run, so tablets keep full rows).
 		$long = count( $figures ) >= 7;
 		$rows = '';
-		$run  = array();
-		$flush = function () use ( &$run, &$rows ) {
-			if ( ! $run ) {
-				return;
-			}
-			$cols = array( '', '' );
-			foreach ( $run as $i => $figure ) {
-				$cols[ $i % 2 ] .= $figure;
-			}
-			$rows .= '<div class="duco-plates__col">' . implode( '</div><div class="duco-plates__col">', array_filter( $cols, 'strlen' ) ) . '</div>';
-			$run   = array();
-		};
+		$run  = 0;
 		foreach ( $figures as $i => $figure ) {
-			$full = $long && $wide[ $i ] && count( $run ) >= 4 && 0 === count( $run ) % 2;
-			if ( $full ) {
-				$flush();
+			if ( $long && $wide[ $i ] && $run >= 4 && 0 === $run % 2 ) {
 				$rows .= preg_replace( '#\bduco-plate\b#', 'duco-plate duco-plate--full', $figure, 1 );
+				$run   = 0;
 			} else {
-				$run[] = $figure;
+				$rows .= $figure;
+				++$run;
 			}
 		}
-		$flush();
 	}
 
 	$classes = array( 'duco-plates', 'is-style-duco-plates' );
