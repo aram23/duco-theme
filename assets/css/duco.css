@@ -834,9 +834,26 @@ body {
 }
 
 .duco-field {
-	display: grid;
-	gap: 10px;
-	align-content: start;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+/* Label sits 8px above its field, whatever markup CF7 or the form editor
+   adds around them: auto-inserted <p> and <br>, stray margins. */
+.duco-field p {
+	display: contents;
+}
+
+.duco-field br {
+	display: none;
+}
+
+.duco-field label,
+.duco-field .wpcf7-form-control-wrap,
+.duco-field input,
+.duco-field textarea {
+	margin: 0;
 }
 
 .duco-field--full,
