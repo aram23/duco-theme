@@ -137,6 +137,37 @@
 			btn.addEventListener( 'click', () => open( i ) );
 		} );
 
+		/* Desktop: pack whole photos into two columns. The markup stays in
+		   gallery order, so Tab and screen readers go 01, 02, 03… Each photo
+		   spans its own height (plus the gap) in a grid of 1px rows. */
+		if ( gallery.classList.contains( 'duco-plates' ) && ! gallery.classList.contains( 'duco-plates--cropped' ) ) {
+			const wide = matchMedia( '(min-width: 901px)' );
+			let frame;
+			const pack = () => {
+				cancelAnimationFrame( frame );
+				frame = requestAnimationFrame( () => {
+					const on = wide.matches;
+					gallery.classList.toggle( 'is-masonry', on );
+					plates.forEach( ( fig ) => {
+						fig.style.gridRowEnd = '';
+						if ( on ) {
+							const gap = parseFloat( getComputedStyle( fig ).marginBottom ) || 0;
+							fig.style.gridRowEnd = 'span ' + Math.ceil( fig.getBoundingClientRect().height + gap );
+						}
+					} );
+				} );
+			};
+			pack();
+			wide.addEventListener( 'change', pack );
+			if ( 'ResizeObserver' in window ) {
+				const ro = new ResizeObserver( pack );
+				plates.forEach( ( fig ) => ro.observe( fig ) );
+			} else {
+				addEventListener( 'resize', pack );
+				gallery.querySelectorAll( 'img' ).forEach( ( im ) => im.addEventListener( 'load', pack ) );
+			}
+		}
+
 		lb.addEventListener( 'close', () => opener && opener.focus() );
 		lb.querySelector( '[data-close]' ).addEventListener( 'click', close );
 		lb.querySelector( '[data-prev]' ).addEventListener( 'click', () => go( cur - 1 ) );

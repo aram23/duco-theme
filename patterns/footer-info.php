@@ -17,8 +17,8 @@ $duco_terms   = duco_footer_page_url( 'terms' );
 ?>
 <!-- wp:group {"className":"duco-footer__info","layout":{"type":"default"}} -->
 <div class="wp-block-group duco-footer__info">
-	<!-- wp:group {"className":"duco-footer__col duco-footer__contact","layout":{"type":"default"}} -->
-	<div class="wp-block-group duco-footer__col duco-footer__contact">
+	<!-- wp:group {"anchor":"contactgegevens","className":"duco-footer__col duco-footer__contact","layout":{"type":"default"}} -->
+	<div id="contactgegevens" class="wp-block-group duco-footer__col duco-footer__contact">
 		<!-- wp:paragraph {"className":"duco-label duco-label--soft"} -->
 		<p class="duco-label duco-label--soft">Contact</p>
 		<!-- /wp:paragraph -->

@@ -146,7 +146,9 @@ function duco_portfolio_cards( $per_page, $inherit, $variant = 'grid' ) {
 	$html .= '<!-- wp:group {"className":"duco-card","layout":{"type":"default"}} --><div class="wp-block-group duco-card">';
 	$html .= '<!-- wp:post-featured-image {"isLink":true,"sizeSlug":"large","className":"duco-card__photo"} /-->';
 	$html .= '<!-- wp:group {"className":"duco-card__meta","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} --><div class="wp-block-group duco-card__meta">';
-	$html .= '<!-- wp:post-title {"level":3,"isLink":true,"className":"duco-card__title"} /-->';
+	// On the overview the cards sit right under the page's h1; in the
+	// homepage slider they sit under the section's h2.
+	$html .= '<!-- wp:post-title {"level":' . ( $inherit ? 2 : 3 ) . ',"isLink":true,"className":"duco-card__title"} /-->';
 	$html .= '<!-- wp:post-excerpt {"moreText":"","excerptLength":14,"className":"duco-card__where"} /-->';
 	$html .= '</div><!-- /wp:group -->';
 	$html .= '</div><!-- /wp:group -->';

@@ -310,16 +310,17 @@ add_shortcode(
 	'duco_enquiry_form',
 	function () {
 		if ( ! class_exists( 'WPCF7_ContactForm' ) ) {
+			$note = '';
 			if ( current_user_can( 'activate_plugins' ) ) {
-				return '<div class="duco-form-missing"><p><strong>' . esc_html__( 'The get-in-touch form needs Contact Form 7.', 'duco' ) . '</strong> '
+				$note = '<div class="duco-form-missing"><p><strong>' . esc_html__( 'The get-in-touch form needs Contact Form 7.', 'duco' ) . '</strong> '
 					. esc_html__( 'Install and activate it under Plugins, then reload this page. Only logged-in admins see this note.', 'duco' ) . '</p></div>';
 			}
-			return '';
+			return $note . duco_enquiry_fallback();
 		}
 
 		$id = duco_enquiry_form_id( current_user_can( 'manage_options' ) );
 		if ( ! $id ) {
-			return '';
+			return duco_enquiry_fallback();
 		}
 
 		$form = wpcf7_contact_form( $id );
@@ -328,6 +329,20 @@ add_shortcode(
 		return do_shortcode( sprintf( '[contact-form-7 id="%s" html_class="duco-cf7"]', esc_attr( $key ) ) );
 	}
 );
+
+/**
+ * What visitors see when the form can't render (Contact Form 7 missing or
+ * not set up yet): never an empty column, always a way to reach Duco. It
+ * points to the contact details in the footer, so they live in one place.
+ *
+ * @return string
+ */
+function duco_enquiry_fallback() {
+	return '<div class="duco-form-fallback">'
+		. '<p class="duco-on-dark">Het formulier is even niet beschikbaar. Mail of bel me gerust, mijn gegevens staan hieronder.</p>'
+		. '<div class="wp-block-buttons"><div class="wp-block-button duco-cue duco-cue--down"><a class="wp-block-button__link wp-element-button" href="#contactgegevens">Naar mijn gegevens</a></div></div>'
+		. '</div>';
+}
 
 // Admin nudge when CF7 is missing.
 add_action(
