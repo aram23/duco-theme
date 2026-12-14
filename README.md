@@ -57,7 +57,7 @@ Duco edits it as a normal core Gallery block: add, remove, reorder, caption, alt
 - write captions as **`Title | Moment`**: "The confetti rush | The ceremony" sets the title next to the number and the moment small on the right
 - clicking a photo opens the full-screen viewer (swipe, arrow keys, Prev/Next, Esc)
 - below 900px wide the photos sit in rows of two, below 700px in one column
-- on phones under 380px the menu shows only Portfolio and Contact; Werk and Over mij are sections of the same page
+- on phones under 390px the menu shows only Portfolio and Contact; Werk and Over mij are sections of the same page
 
 
 ### Choosing the crop

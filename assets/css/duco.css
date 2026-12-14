@@ -187,6 +187,14 @@ body {
 	min-height: var(--duco-header-h);
 	box-sizing: border-box;
 	align-items: center;
+	/* A long site title never runs under the menu: the menu moves to a
+	   second row instead. With "Duco" everything stays on one row. */
+	flex-wrap: wrap !important;
+	row-gap: 0;
+}
+
+.duco-header .duco-logo {
+	padding-block: 14px;
 }
 
 .duco-header > * {
@@ -201,7 +209,9 @@ body {
 .duco-logo a {
 	color: inherit;
 	text-decoration: none;
-	white-space: nowrap;
+	/* Stays on one line when it fits. A title wider than the screen breaks
+	   at its hyphens (or anywhere) instead of running off the edge. */
+	overflow-wrap: anywhere;
 }
 
 /* One wordmark in header and footer: Inter Bold, uppercase, tight. Locked
@@ -1117,6 +1127,7 @@ body {
 	margin-top: 23px !important;
 	gap: 16px;
 	align-items: center;
+	flex-wrap: wrap !important;
 }
 
 .duco-colophon > * {
@@ -1339,6 +1350,12 @@ dialog.duco-lb::backdrop {
 }
 
 @media (max-width: 600px) {
+	/* Below 600px the admin bar scrolls away with the page instead of
+	   staying fixed, so the sticky header goes flush to the top. */
+	:root {
+		--duco-admin-bar: 0px;
+	}
+
 	/* One slide in view: every cover in the same 4:5 frame as the overview,
 	   with the next one peeking in, so no slide leaves a gap above or below. */
 	.duco-slider .duco-cards {
@@ -1382,8 +1399,16 @@ dialog.duco-lb::backdrop {
 	}
 }
 
+/* Phones: tighter menu spacing, so "Duco" and all four links share one row. */
+@media (max-width: 480px) {
+	.duco-nav,
+	.duco-nav .wp-block-navigation__container {
+		column-gap: 10px;
+	}
+}
+
 /* Small phones: the two same-page links go, Portfolio and Contact stay. */
-@media (max-width: 379px) {
+@media (max-width: 389px) {
 	.duco-nav .wp-block-navigation-item:has(> a[href$="#work"], > a[href$="#about"]) {
 		display: none;
 	}
